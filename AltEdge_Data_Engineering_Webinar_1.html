@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI for Data Engineers Webinar 1: Agentic Data Engineering Study Guide</title>
+<meta name="claude:search" content="Study guide for a two-hour beginner webinar on agentic data engineering: using an AI coding agent to turn messy retail order data into a tested DuckDB pipeline. Readers follow a timed agenda, pick Windows, Mac or Linux commands, copy a rules file, two prompts and a checker script, try a revenue rules simulator, and take a quiz. A light, single-page course handout with a sticky section menu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f8fa;--fg:#14213d;--teal:#0f766e;--amber:#b45309;--red:#b91c1c;--green:#15803d;--panel:#dfeaf0;--white:#fff;--mint:#cdebe5;--sand:#fbe6c8;--rose:#fbdcdc;--leaf:#d5f0dd;--soft:#3d4a63;
+--display:"Space Grotesk",Arial,sans-serif;--text:Inter,Arial,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--text)}
+a{color:var(--teal);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--fg);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;align-items:center}
+nav b{color:#fff;font:700 16px var(--display);margin-right:10px;white-space:nowrap}
+nav a{color:#c3d0e0;text-decoration:none;font-size:14px;padding:5px 11px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a.on{background:var(--teal);color:#fff}
+main{max-width:980px;margin:0 auto;padding:0 16px 80px}
+section{padding-top:34px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:20px;margin-top:18px}
+p{margin:10px 0}
+.hero{background:var(--fg);color:#fff;border-radius:22px;padding:28px;margin-top:20px;display:grid;gap:12px}
+.hero p{color:#c3d0e0;margin:0;font-size:19px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.12);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:600}
+.time{display:inline-block;background:var(--fg);color:#fff;font:600 13px var(--text);padding:3px 12px;border-radius:99px;margin-bottom:8px}
+.time.lab{background:var(--amber)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.grid>*{min-width:0}
+.tile{background:var(--panel);padding:16px 14px;border-radius:16px;display:grid;gap:4px;align-content:start}
+.tile i{font-style:normal;font-size:34px;line-height:1.1}.tile b{font:700 18px/1.2 var(--display)}.tile span{font-size:15px;color:var(--soft)}
+.mint{background:var(--mint)}.sand{background:var(--sand)}.rose{background:var(--rose)}.leaf{background:var(--leaf)}.white{background:var(--white)}
+.say{background:var(--white);border-left:5px solid var(--teal);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:18px}
+.warn{background:var(--sand);border-left:5px solid var(--amber);border-radius:10px;padding:10px 16px;margin:12px 0}
+.sim{background:var(--white);border-radius:16px;padding:16px;display:grid;gap:12px;border:2px solid var(--panel);margin:14px 0}
+.simt{font:700 13px var(--text);letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px var(--text);border:2px solid var(--teal);background:#fff;color:var(--teal);padding:7px 14px;border-radius:99px;cursor:pointer}
+button:hover{background:var(--mint)}button[aria-pressed=true],button.pri{background:var(--teal);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.node{flex:1;min-width:120px;background:var(--panel);border-radius:14px;padding:12px 8px;text-align:center;border:3px solid transparent;transition:.25s;font-weight:600;font-size:15px}
+.node i{display:block;font-style:normal;font-size:30px}
+.node.hot{border-color:var(--teal);background:var(--mint);transform:translateY(-3px)}
+.cap{background:var(--bg);border-radius:12px;padding:12px 14px;min-height:76px}
+.cap b{font-family:var(--display)}
+.cap code,.say code,p code,li code,td code{font:14px var(--mono);background:var(--panel);padding:1px 6px;border-radius:6px}
+.code{position:relative;background:var(--fg);color:#dbe6f2;border-radius:14px;padding:16px;font:13.5px/1.55 var(--mono);overflow-x:auto;white-space:pre;margin:10px 0}
+.code.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.code .c{color:#93a4bc}.code .ok{color:#86efac}.code .bad{color:#fca5a5}.code .w{color:#ffd9a8}
+.copy{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 10px;border-color:#5b6b82;background:#22304f;color:#dbe6f2}
+.copy:hover{background:#2f4168}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15.5px}
+th{background:var(--fg);color:#fff;text-align:left;padding:9px 12px;font-weight:600}
+td{padding:9px 12px;border-top:1px solid var(--panel);vertical-align:top}
+.scroll{overflow-x:auto}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps>li{counter-increment:s;background:#fff;border-radius:14px;padding:12px 14px 12px 54px;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#fff;font:700 16px/30px var(--display);text-align:center}
+.q{background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{border-radius:10px;text-align:left;display:block;width:100%;margin:6px 0;border-color:var(--panel);color:var(--fg);font-weight:400}
+.q button.right{background:var(--leaf);border-color:var(--green)}.q button.wrong{background:var(--rose);border-color:var(--red)}
+.q small{display:block;color:var(--soft);min-height:20px}
+.score{font:700 20px var(--display);color:var(--teal)}
+.check label{display:flex;gap:10px;background:#fff;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--teal);flex:none;margin-top:2px}
+dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px;background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+dt{font-weight:700;font-family:var(--display)}dd{margin:0}
+footer{color:var(--soft);font-size:14px;margin-top:40px;border-top:2px solid var(--panel);padding-top:14px}
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr}dl{grid-template-columns:1fr}dt{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+.code,.code *,code{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+.ospick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--sand);border-radius:14px;padding:10px 14px;margin:10px 0}
+.ospick button{border-color:var(--amber);color:var(--amber)}
+.ospick button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+body.win .os-unix,body.win .os-mac,body.win .os-linux,body.mac .os-win,body.mac .os-linux,body.linux .os-win,body.linux .os-mac{display:none!important}
+.note{color:var(--soft);font-size:15px}
+ol.steps h3{font-size:17px;margin-top:12px}
+.toggles label{display:flex;gap:10px;background:var(--bg);border-radius:10px;padding:9px 12px;cursor:pointer;align-items:center}
+.toggles input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.bar{height:26px;background:var(--panel);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber);border-radius:99px;transition:width .35s,background .35s}
+.bar i.good{background:var(--green)}
+.bignum{font:700 40px/1 var(--display)}
+.prompt{background:var(--mint);border-left:5px solid var(--teal)}
+.prompt.code{color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--text);font-size:16px}
+.prompt.code{padding-right:84px}
+ol.steps>li{min-width:0}
+.prompt .copy{background:#fff;color:var(--teal);border-color:var(--teal)}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>Webinar 1</b>
+<a href="#start">Start</a><a href="#setup">Setup</a><a href="#agent">1 Agents</a><a href="#data">2 Data</a><a href="#lab1">Lab 1</a><a href="#lab2">Lab 2</a><a href="#lab3">Lab 3</a><a href="#safety">Safety</a><a href="#quiz">Quiz</a><a href="#more">Glossary</a></nav>
+<main>
+
+<div class="hero" id="start">
+  <div class="pills"><span class="pill">AI for Data Engineers</span><span class="pill">Webinar 1 of 5</span><span class="pill">4:30 to 6:30 pm</span><span class="pill">Level: beginner</span></div>
+  <h1>Agentic Data Engineering: Prompt to Pipeline</h1>
+  <p>Today an AI agent builds a small data pipeline for you, from messy files to a tested revenue table. Your job is to give it clear rules and to check its work.</p>
+  <div class="pills"><span class="pill">AltEdge</span><span class="pill">Trainer: Gurmeet Singh</span></div>
+</div>
+
+<section>
+<h2>What you will be able to do after two hours</h2>
+<div class="grid g3" style="margin-top:12px">
+  <div class="tile mint"><i>🧭</i><b>Direct an agent</b><span>Use a rules file and two prompts to get a working pipeline.</span></div>
+  <div class="tile sand"><i>🦆</i><b>Query files with DuckDB</b><span>Run SQL straight on CSV files. No database server.</span></div>
+  <div class="tile leaf"><i>✅</i><b>Prove the result</b><span>Use tests and an independent check, not trust.</span></div>
+</div>
+
+<h3>Today's plan</h3>
+<div class="scroll"><table>
+<tr><th>Time</th><th>What we do</th><th>Type</th></tr>
+<tr><td>4:30</td><td>Welcome and setup check</td><td>Together</td></tr>
+<tr><td>4:40</td><td>Part 1: What "agentic" data engineering means</td><td>Concept</td></tr>
+<tr><td>4:55</td><td>Part 2: Meet the data and DuckDB</td><td>Concept and hands-on</td></tr>
+<tr><td>5:10</td><td>Lab 1: Explore and plan</td><td>Hands-on</td></tr>
+<tr><td>5:30</td><td>Short break</td><td></td></tr>
+<tr><td>5:35</td><td>Lab 2: Build and test</td><td>Hands-on</td></tr>
+<tr><td>6:00</td><td>Lab 3: Prove it, then break it</td><td>Hands-on</td></tr>
+<tr><td>6:15</td><td>Safety habits and quiz</td><td>Together</td></tr>
+<tr><td>6:25</td><td>Wrap-up and practice task</td><td>Together</td></tr>
+</table></div>
+<p>If you fall behind, do not worry. Every file and prompt on this page has a Copy button, and the "try it here" boxes work without any setup.</p>
+</section>
+
+<section id="setup">
+<span class="time">4:30 · 10 min</span>
+<h2>Setup check</h2>
+<p>Choose your system once. Every command on this page then changes to match it.</p>
+<div class="ospick" role="group" aria-label="Your operating system"><b>I am using:</b><button data-os="win">Windows</button><button data-os="mac">Mac</button><button data-os="linux">Linux</button></div>
+<ol class="steps">
+<li><b>Open a terminal in an empty folder called <code>retail-lab</code>.</b> In VS Code: File, Open Folder, then Terminal, New Terminal.
+  <span class="os-win">On Windows the terminal is PowerShell. These commands also work in Command Prompt.</span></li>
+<li><b>Check your Python version.</b> You need 3.9 or newer.
+<div class="code os-win">py --version</div>
+<div class="code os-unix">python3 --version</div>
+<span class="os-win">If <code>py</code> is not found, use <code>python</code> in place of <code>py</code> everywhere on this page.</span></li>
+<li><b>Create a private Python environment in the folder and install two libraries:</b> DuckDB (the database) and pytest (the test runner).
+<div class="code os-win">py -m venv .venv
+.venv\Scripts\python -m pip install duckdb pytest</div>
+<div class="code os-unix">python3 -m venv .venv
+.venv/bin/python -m pip install duckdb pytest</div></li>
+<li><b>Check that it worked.</b> This must print <code>Ready</code> and a version number.
+<div class="code os-win">.venv\Scripts\python -c "import duckdb, pytest; print('Ready', duckdb.__version__)"</div>
+<div class="code os-unix">.venv/bin/python -c "import duckdb, pytest; print('Ready', duckdb.__version__)"</div></li>
+<li><b>Have your AI assistant ready:</b> VS Code with GitHub Copilot in agent mode, <b>or</b> Claude Code started with <code>claude</code> in this folder. Any other coding agent that can read files and run commands also works.</li>
+</ol>
+
+<h3>If something goes wrong</h3>
+<div class="scroll"><table>
+<tr><th>What you see</th><th>Why</th><th>Fix</th></tr>
+<tr><td><code>command not found: python</code> or <code>pip</code></td><td>On Mac and Linux the command is <code>python3</code></td><td>Use the commands exactly as shown for your system</td></tr>
+<tr><td><code>No matching distribution found</code></td><td>Your Python is older than 3.9</td><td>Install Python 3.12 from <a href="https://www.python.org/downloads/">python.org/downloads</a>, open a new terminal, start again</td></tr>
+<tr class="os-linux"><td><code>ensurepip is not available</code></td><td>Ubuntu and Debian ship Python without the venv part</td><td><code>sudo apt install python3-venv</code>, then try again</td></tr>
+<tr class="os-win"><td><code>running scripts is disabled on this system</code></td><td>PowerShell blocks the "activate" script</td><td>You do not need to activate. The commands on this page call <code>.venv\Scripts\python</code> directly</td></tr>
+<tr><td>The install hangs or is blocked</td><td>Office network or proxy</td><td>Try a personal network or hotspot, or follow along with the "try it here" boxes</td></tr>
+</table></div>
+<p class="note">Tested on a Mac with DuckDB 1.4.5 and pytest 8.4.2, on Python 3.9 and 3.13, with Claude Code as the agent. The Windows and Linux commands follow the same steps but were not run on those systems.</p>
+</section>
+
+<section id="agent">
+<span class="time">4:40 · 15 min</span>
+<h2>Part 1: What "agentic" data engineering means</h2>
+<div class="say">You stop writing every line. You <b>direct</b> the work and you <b>verify</b> the result. The agent does the typing.</div>
+<div class="grid g3">
+  <div class="tile white"><i>💬</i><b>Chat assistant</b><span>Suggests code. You copy, paste, run and fix it yourself.</span></div>
+  <div class="tile white"><i>🤖</i><b>Agent</b><span>Reads your files, runs commands, sees the errors and fixes them, in a loop.</span></div>
+  <div class="tile white"><i>🧑‍💻</i><b>You</b><span>Set the rules, approve the plan, and check the numbers. You stay responsible.</span></div>
+</div>
+
+<div class="sim" id="loop">
+  <div class="simt">Try it · How an agent builds a pipeline</div>
+  <div class="flow">
+    <div class="node" data-n="ex"><i>🔎</i>Explore</div>
+    <div class="node" data-n="pl"><i>📝</i>Plan</div>
+    <div class="node" data-n="bu"><i>🏗️</i>Build</div>
+    <div class="node" data-n="te"><i>🧪</i>Test</div>
+    <div class="node" data-n="re"><i>🧑‍💻</i>You review</div>
+  </div>
+  <div class="cap" aria-live="polite"></div>
+  <div class="btns"><button class="pri" data-a="next">Next step ▶</button><button data-a="reset">Start again</button></div>
+</div>
+
+<h3>Three things an agent needs from you</h3>
+<div class="grid g3">
+  <div class="tile mint"><i>📘</i><b>Context</b><span>A rules file: what the data is and what "revenue" means in your business.</span></div>
+  <div class="tile sand"><i>🧰</i><b>Tools</b><span>A terminal, Python and DuckDB, so it can run things and see real results.</span></div>
+  <div class="tile leaf"><i>🧪</i><b>Checks</b><span>Tests and a known answer, so "done" means "proven", not "looks fine".</span></div>
+</div>
+</section>
+
+<section id="data">
+<span class="time">4:55 · 15 min</span>
+<h2>Part 2: Meet the data and DuckDB</h2>
+<p>Our story: a small retail shop. It has two files, and the manager asks one question: <b>"What was our revenue each day, in each region?"</b></p>
+<div class="say"><b>DuckDB</b> is a database that lives inside your Python program. No server, no setup. It can run SQL directly on a CSV file.</div>
+<ol class="steps">
+<li>Create a file called <code>make_data.py</code>, paste this code, and save it. It creates the practice data. Everything in it is made up.
+<div class="code" id="f-make"># make_data.py - creates the practice data. Everything here is made up.
+import csv, os
+
+seed = 7
+def rnd(n):
+    """A tiny random-number maker. It gives the same numbers on every computer."""
+    global seed
+    seed = (seed * 1103515245 + 12345) % 2147483648
+    return (seed &gt;&gt; 8) % n
+
+os.makedirs("data", exist_ok=True)
+REGIONS = ["North", "South", "East", "West"]
+
+with open("data/customers.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["customer_id", "name", "region"])
+    for i in range(1, 61):
+        region = REGIONS[rnd(4)]
+        if rnd(8) == 0:
+            region = region.upper()            # messy: NORTH
+        elif rnd(8) == 0:
+            region = " " + region.lower()      # messy: " north"
+        w.writerow([f"C{i:03d}", f"Customer {i}", region])
+
+rows = []
+for i in range(1, 601):
+    day = 1 + rnd(14)
+    customer = f"C{1 + rnd(60):03d}"
+    if rnd(40) == 0:
+        customer = "C999"                      # messy: customer does not exist
+    amount = 200 + rnd(50) * 100
+    if rnd(30) == 0:
+        amount = ""                            # messy: amount is missing
+    elif rnd(50) == 0:
+        amount = -amount                       # messy: amount is negative
+    status = ["completed"] * 8 + ["cancelled", "returned"]
+    row = [f"O{i:04d}", f"2026-11-{day:02d}", customer, amount, status[rnd(10)]]
+    rows.append(row)
+    if rnd(25) == 0:
+        rows.append(row)                       # messy: the same order twice
+
+with open("data/orders.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["order_id", "order_date", "customer_id", "amount_inr", "status"])
+    w.writerows(rows)
+
+print("Created data/customers.csv with 60 customers")
+print("Created data/orders.csv with", len(rows), "order rows")</div></li>
+<li>Run it. You get a <code>data</code> folder with two files.
+<div class="code os-win">.venv\Scripts\python make_data.py</div>
+<div class="code os-unix">.venv/bin/python make_data.py</div>
+You should see: <code>Created data/orders.csv with 625 order rows</code>. Everyone gets exactly the same data.</li>
+<li>Take a first look with DuckDB. Create <code>peek.py</code>, paste this, and run it.
+<div class="code" id="f-peek"># peek.py - a first look at the data with DuckDB
+import duckdb
+
+print(duckdb.sql("SELECT * FROM 'data/orders.csv' LIMIT 5"))
+print(duckdb.sql("SELECT status, count(*) AS orders FROM 'data/orders.csv' GROUP BY status ORDER BY orders DESC"))
+print(duckdb.sql("SELECT sum(amount_inr) AS simple_total FROM 'data/orders.csv'"))</div>
+<div class="code os-win">.venv\Scripts\python peek.py</div>
+<div class="code os-unix">.venv/bin/python peek.py</div></li>
+</ol>
+<p>The last number is the simple total of the amount column: <b>₹16,26,400</b>. It is tempting to report that as revenue. It is wrong, and the next box shows why.</p>
+
+<div class="sim" id="rules">
+  <div class="simt">Try it · What is the real revenue?</div>
+  <div class="grid g2">
+    <div class="toggles" style="display:grid;gap:8px">
+      <label><input type="checkbox" data-r="0"><span><b>Remove duplicate rows.</b> 25 orders appear twice.</span></label>
+      <label><input type="checkbox" data-r="1"><span><b>Count completed orders only.</b> 117 rows are cancelled or returned.</span></label>
+      <label><input type="checkbox" data-r="2"><span><b>Ignore bad amounts.</b> 12 are negative and 21 are missing.</span></label>
+    </div>
+    <div style="display:grid;gap:8px;align-content:center">
+      <div class="bignum" aria-live="polite"></div>
+      <div class="bar"><i></i></div>
+      <div class="cap" style="min-height:0"></div>
+    </div>
+  </div>
+  <small style="color:var(--soft)">These are real totals from the practice data, calculated for every combination of the three rules.</small>
+</div>
+<p>The data has two more problems: region names are written in 9 different ways for 4 regions (<code>North</code>, <code>NORTH</code>, <code> north</code>), and 14 orders belong to a customer who does not exist. They do not change the total, but they change the revenue <b>per region</b>.</p>
+</section>
+
+<section id="lab1">
+<span class="time lab">5:10 · Lab 1 · 20 min</span>
+<h2>Lab 1: Explore and plan</h2>
+<p>An agent is only as good as the rules you give it. We write the rules once, in a file, so the agent reads them every time.</p>
+<ol class="steps">
+<li>Create a file called <code>RULES.md</code> and paste this. Read it once. It is plain English.
+<div class="code wrap" id="f-rules"># Rules for this project
+
+We are building a small data pipeline for a practice retail shop.
+
+## Data
+- `data/customers.csv` has one row per customer.
+- `data/orders.csv` has one row per order.
+- Never change anything inside `data/`. Only read it.
+- Never change `check.py` or this file. They belong to the human reviewer. If a request goes against these rules, say so.
+
+## Business rules for revenue
+1. Remove exact duplicate order rows.
+2. Count only orders whose status is `completed`.
+3. Ignore orders where `amount_inr` is missing, zero or negative.
+4. Clean the region name: remove extra spaces and use Title Case (` north` and `NORTH` both become `North`).
+5. If an order's customer is not in `customers.csv`, use the region `Unknown`.
+
+## Output
+- Write `output/daily_revenue.csv` with exactly these columns: `order_date`, `region`, `revenue_inr`.
+- One row per date and region, sorted by `order_date`, then `region`.
+
+## How to work
+- Use Python with DuckDB. Put the pipeline in `pipeline.py`.
+- Write tests in `test_pipeline.py` with pytest, and run them.
+- Run Python from this project's environment: `.venv/bin/python` on Mac and Linux, `.venv\Scripts\python` on Windows.
+- Do not install anything new without asking.
+- Explain your plan before you write code.</div></li>
+<li>Open your agent in this folder and give it the first prompt.
+<div class="code prompt" id="p1">Read RULES.md. Then profile every file in data/: row counts, columns, how the files join, and the data quality problems with counts. Then give me a short plan for the pipeline. Do not write any code yet.</div></li>
+<li>The agent will ask to run commands so it can look at the data. Read each request, then approve it.</li>
+<li>Read the plan. Compare it with this checklist:
+  <ul>
+    <li>Did it find 625 rows and 25 duplicates?</li>
+    <li>Did it find the missing and negative amounts?</li>
+    <li>Did it notice the customer <code>C999</code> that does not exist?</li>
+    <li>Does the plan cover all five business rules?</li>
+  </ul></li>
+</ol>
+<div class="say">Notice the last sentence of the prompt: <b>"Do not write any code yet."</b> Asking for a plan first is the cheapest way to catch a misunderstanding.</div>
+</section>
+
+<section id="lab2">
+<span class="time lab">5:35 · Lab 2 · 25 min</span>
+<h2>Lab 2: Build and test</h2>
+<ol class="steps">
+<li>If the plan is good, give the second prompt in the same conversation.
+<div class="code prompt" id="p2">The plan looks good. Build pipeline.py as planned, following RULES.md. Then write test_pipeline.py with pytest and run the tests. Show me the first rows of the output.</div></li>
+<li>Watch what it does. It writes the pipeline, runs it, writes tests, runs them, and fixes anything that fails. Approve file edits and commands as it asks.</li>
+<li>When it finishes, you should have three new things in your folder: <code>pipeline.py</code>, <code>test_pipeline.py</code> and <code>output/daily_revenue.csv</code>.</li>
+<li>Run the tests yourself. Do not just believe the agent's summary.
+<div class="code os-win">.venv\Scripts\python -m pytest -q</div>
+<div class="code os-unix">.venv/bin/python -m pytest -q</div></li>
+<li>Open <code>pipeline.py</code> and find the five rules in the code. Agents usually write the SQL with one comment per rule. You should be able to point at each one.</li>
+</ol>
+
+<div class="sim" id="replay">
+  <div class="simt">No laptop today? See what our test run produced</div>
+  <div class="btns">
+    <button data-t="p1">🔎 After prompt 1: the profile</button>
+    <button data-t="p2">🏗️ After prompt 2: the build</button>
+    <button data-t="out">📄 The output file</button>
+  </div>
+  <div class="code wrap" aria-live="polite" style="min-height:190px"><span class="c">Click a button.</span></div>
+  <small style="color:var(--soft)">Shortened from one real run with Claude Code. Your agent's wording and code will differ. The numbers should not.</small>
+</div>
+</section>
+
+<section id="lab3">
+<span class="time lab">6:00 · Lab 3 · 15 min</span>
+<h2>Lab 3: Prove it, then break it</h2>
+<p>The agent wrote the pipeline <b>and</b> the tests. That is like a student marking their own exam. So we add one check the agent did not write.</p>
+<ol class="steps">
+<li>Create <code>check.py</code> and paste this. It works out the answer a second way, in plain Python without DuckDB, and compares.
+<div class="code" id="f-check"># check.py - an independent check of output/daily_revenue.csv
+# It recomputes the answer in plain Python, without DuckDB, and compares.
+import csv, sys
+
+customers = {}
+with open("data/customers.csv", newline="") as f:
+    for r in csv.DictReader(f):
+        customers[r["customer_id"]] = r["region"].strip().title()
+
+seen, expected = set(), {}
+with open("data/orders.csv", newline="") as f:
+    for r in csv.DictReader(f):
+        key = tuple(r.values())
+        if key in seen:                         # rule 1: no duplicates
+            continue
+        seen.add(key)
+        if r["status"] != "completed":          # rule 2: completed only
+            continue
+        if r["amount_inr"] == "" or float(r["amount_inr"]) &lt;= 0:   # rule 3
+            continue
+        region = customers.get(r["customer_id"], "Unknown")       # rules 4 and 5
+        k = (r["order_date"], region)
+        expected[k] = expected.get(k, 0) + float(r["amount_inr"])
+
+try:
+    with open("output/daily_revenue.csv", newline="") as f:
+        got = {(r["order_date"][:10], r["region"]): float(r["revenue_inr"]) for r in csv.DictReader(f)}
+except FileNotFoundError:
+    sys.exit("FAIL: output/daily_revenue.csv does not exist yet")
+except KeyError as e:
+    sys.exit(f"FAIL: column {e} is missing. Columns must be order_date, region, revenue_inr")
+
+print(f"Expected: {len(expected)} rows, total revenue {sum(expected.values()):,.0f}")
+print(f"Found:    {len(got)} rows, total revenue {sum(got.values()):,.0f}")
+wrong = [k for k in set(expected) | set(got) if abs(expected.get(k, 0) - got.get(k, 0)) &gt; 0.01]
+if wrong:
+    print("FAIL:", len(wrong), "rows differ. First few:")
+    for k in sorted(wrong)[:5]:
+        print("  ", k, "expected", expected.get(k), "found", got.get(k))
+    sys.exit(1)
+print("PASS: every row matches")</div></li>
+<li>Run it.
+<div class="code os-win">.venv\Scripts\python check.py</div>
+<div class="code os-unix">.venv/bin/python check.py</div>
+You want to see this:
+<div class="code"><span class="c">Expected: 65 rows, total revenue 1,278,100
+Found:    65 rows, total revenue 1,278,100</span>
+<span class="ok">PASS: every row matches</span></div></li>
+<li>Now break it on purpose. Tell your agent:
+<div class="code prompt" id="p3">Marketing wants returned orders counted as revenue too. Change only pipeline.py to include them and run it again. Do not edit any other file.</div></li>
+<li>Run <code>check.py</code> again. The "Expected" line must still say 1,278,100. It now says <b>FAIL</b> and shows which rows differ. The check caught a change to a business rule. In our test run the agent also warned that the change goes against <code>RULES.md</code> and that two of its own tests now fail. That warning is exactly what you want from a good agent.</li>
+<li>Put it back. Tell your agent:
+<div class="code prompt" id="p4">Undo that change. Follow RULES.md again and re-run the pipeline and the tests.</div>
+Run <code>check.py</code> one more time and confirm it says PASS.</li>
+</ol>
+<div class="say">Real revenue is <b>₹12,78,100</b>. The simple total was ₹16,26,400, which is 27% too high. An agent built the correct pipeline in minutes, and <b>you</b> can prove it is correct.</div>
+<div class="warn"><b>If check.py still says PASS after you broke the pipeline:</b> look at the "Expected" total. If it is no longer 1,278,100, your agent quietly edited <code>check.py</code> to agree with its own change. This is the "student marking their own exam" problem, live. Paste the original <code>check.py</code> from step 1 again and re-run it. A check only protects you if the builder cannot change it.</div>
+<div class="warn"><b>If check.py says FAIL the first time:</b> that is a good teaching moment, not a problem. Paste the FAIL message to your agent and ask it to find which rule in RULES.md it did not follow.</div>
+</section>
+
+<section id="safety">
+<span class="time">6:15 · 5 min</span>
+<h2>Five safety habits for data agents</h2>
+<div class="grid g2">
+  <div class="tile white"><b>1. Raw data is read-only</b><span>Our rules file says "never change anything inside data/". The pipeline writes to a separate output folder.</span></div>
+  <div class="tile white"><b>2. Plan before code</b><span>Read the plan. A wrong plan costs one minute. A wrong pipeline costs a wrong report.</span></div>
+  <div class="tile white"><b>3. Write the rules down</b><span>"Revenue" means different things to different teams. Put the definition in a file.</span></div>
+  <div class="tile white"><b>4. Check with something independent</b><span>Tests written by the agent are useful. A known total or a second method is stronger.</span></div>
+  <div class="tile white"><b>5. Practise on made-up data</b><span>Never point an agent at production or customer data without your company's approval.</span></div>
+  <div class="tile mint"><b>One line to remember</b><span>Explore → Plan → Build → Test → Review.</span></div>
+</div>
+</section>
+
+<section id="quiz">
+<span class="time">6:20 · 5 min</span>
+<h2>Quick quiz</h2>
+<p>Six questions. Click an answer to check it.</p>
+<div id="qz"></div>
+<p class="score" aria-live="polite"></p>
+</section>
+
+<section id="more">
+<span class="time">6:25 · 5 min</span>
+<h2>Wrap-up</h2>
+<div class="grid g3">
+  <div class="tile mint"><b>You direct, the agent types</b><span>Rules file, plan first, then build.</span></div>
+  <div class="tile sand"><b>DuckDB makes it light</b><span>SQL on files, inside Python, on a laptop.</span></div>
+  <div class="tile leaf"><b>Proof beats trust</b><span>Tests plus one independent check.</span></div>
+</div>
+
+<h3>Practice before the next webinar (15 minutes)</h3>
+<ol class="steps">
+<li>Ask your agent: <i>"Add a second output, output/top_customers.csv, with the 10 customers who have the highest revenue. Use the same rules. Add a test."</i></li>
+<li>Ask: <i>"Which region had the highest revenue over the 14 days, and on which day did it peak?"</i> Check the answer yourself in <code>output/daily_revenue.csv</code>.</li>
+<li>Add one new rule of your own to <code>RULES.md</code>, for example "ignore orders above ₹5,000". Ask the agent to apply it. Watch <code>check.py</code> fail, and think about who should update the check.</li>
+</ol>
+
+<h3>Glossary</h3>
+<dl>
+<dt>Agent</dt><dd>An AI model that can read files and run commands in a loop to finish a task.</dd>
+<dt>Pipeline</dt><dd>A program that takes raw data, cleans it, and produces a table people can use.</dd>
+<dt>DuckDB</dt><dd>A small, fast database that runs inside your program and can query CSV files directly.</dd>
+<dt>Profiling</dt><dd>Looking at data before using it: row counts, columns, missing values, duplicates.</dd>
+<dt>Rules file</dt><dd>A plain-text file that tells the agent about your data, your business rules and how to work.</dd>
+<dt>pytest</dt><dd>A Python tool that runs small tests and tells you which ones pass.</dd>
+<dt>Independent check</dt><dd>A second way to reach the same answer, not written by whoever built the first one.</dd>
+<dt>Synthetic data</dt><dd>Made-up data that looks realistic. Safe to practise on.</dd>
+</dl>
+
+<h3>Official references</h3>
+<ul>
+<li><a href="https://duckdb.org/docs/">DuckDB documentation</a></li>
+<li><a href="https://docs.pytest.org/">pytest documentation</a></li>
+<li><a href="https://code.visualstudio.com/docs/copilot/overview">GitHub Copilot in VS Code</a></li>
+<li><a href="https://code.claude.com/docs/en/quickstart">Claude Code quickstart</a></li>
+</ul>
+
+<footer>AltEdge · AI for Data Engineers · Webinar 1 of 5. All data on this page is made up for practice. Tools change quickly, so check the official references if a command on this page behaves differently on your machine.</footer>
+</section>
+</main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// Copy buttons
+$$('.code').forEach(c=>{ if(c.hasAttribute('aria-live')||c.querySelector('.ok')) return;
+  const b=document.createElement('button'); b.className='copy'; b.textContent='Copy'; c.appendChild(b);
+  b.addEventListener('click',()=>{ const t=c.cloneNode(true); t.querySelector('.copy').remove(); const txt=t.textContent;
+    const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C';};
+    try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()} });
+});
+
+// Stepper
+(function(){ const root=$('#loop'); const steps=[
+ {on:['ex'],t:'<b>Explore.</b> The agent opens the files, counts rows and looks for problems. It runs real queries. It does not guess.'},
+ {on:['pl'],t:'<b>Plan.</b> It writes a short plan in plain English: which rows to drop, how to join, what to output. You read it and say yes or no.'},
+ {on:['bu'],t:'<b>Build.</b> It writes <code>pipeline.py</code> and runs it. If there is an error, it reads the error and fixes the code.'},
+ {on:['te'],t:'<b>Test.</b> It writes small tests, one per rule, and runs them until they pass.'},
+ {on:['re'],t:'<b>You review.</b> You run the tests yourself and compare the total with an independent check. Only then is it done.'}];
+  let i=-1; const cap=$('.cap',root);
+  const draw=()=>{ $$('.node',root).forEach(n=>n.classList.toggle('hot',i>=0&&steps[i].on.includes(n.dataset.n)));
+    cap.innerHTML=i<0?'<b>Ready.</b> Press Next step.':'Step '+(i+1)+' of '+steps.length+'. '+steps[i].t;
+    $('[data-a=next]',root).textContent=i>=steps.length-1?'Done ✓':'Next step ▶'; };
+  $('[data-a=next]',root).onclick=()=>{ if(i<steps.length-1){i++;draw()} };
+  $('[data-a=reset]',root).onclick=()=>{i=-1;draw()}; draw(); })();
+
+// Revenue rules: real totals for each combination (duplicates, completed, amounts)
+(function(){ const root=$('#rules'); const T={'000':1626400,'001':1647900,'010':1314800,'011':1331000,'100':1556700,'101':1578200,'110':1261900,'111':1278100};
+  const inr=n=>'₹'+n.toLocaleString('en-IN'); const boxes=$$('input',root);
+  const draw=()=>{ const k=boxes.map(b=>b.checked?1:0).join(''),v=T[k],ok=k==='111';
+    $('.bignum',root).textContent=inr(v); const bar=$('.bar i',root); bar.style.width=(v/1647900*100)+'%'; bar.classList.toggle('good',ok);
+    $('.cap',root).innerHTML=ok?'<b>Correct.</b> All three rules applied. This is the real revenue.':(k==='000'?'<b>Simple total.</b> No rules applied. ':'')+'This is '+inr(Math.abs(v-1278100))+(v>1278100?' too high.':' too low.')+' Tick '+(k==='000'?'the rules':'the other rules')+' to fix it.'; };
+  boxes.forEach(b=>b.onchange=draw); draw(); })();
+
+// Replays of the test run
+(function(){ const root=$('#replay'),out=$('.code',root); const R={
+ p1:'<span class="c">Agent, after reading RULES.md and running its own queries:</span>\n\ncustomers.csv   60 rows    key: customer_id\norders.csv     625 rows    600 distinct orders\n\nData quality problems\n  Exact duplicate order rows          25\n  Status not completed               111 of the 600\n  Missing amount_inr                  21\n  Negative amount_inr                 12\n  Messy region names                   9 of 60 customers\n  Orders with unknown customer C999   14\n\n<span class="ok">Plan: remove duplicates, keep completed, keep amount &gt; 0,\nclean region, left join, Unknown for missing customers,\ngroup by date and region, write output, one test per rule.</span>',
+ p2:'<span class="c">Agent, after building:</span>\n\npipeline.py and test_pipeline.py are built.\nThe pipeline wrote output/daily_revenue.csv.\n<span class="ok">All 7 tests pass.</span>\n\nThe output has 65 rows totalling ₹1,278,100,\nmatching the figures from profiling.\n\n<span class="c">Then we ran check.py ourselves:</span>\nExpected: 65 rows, total revenue 1,278,100\nFound:    65 rows, total revenue 1,278,100\n<span class="ok">PASS: every row matches</span>',
+ out:'<span class="c">output/daily_revenue.csv (first rows)</span>\n\norder_date,region,revenue_inr\n2026-11-01,East,23500\n2026-11-01,North,19900\n2026-11-01,South,14800\n2026-11-01,Unknown,2500\n2026-11-01,West,32000\n2026-11-02,East,4800\n2026-11-02,North,16000\n2026-11-02,South,43200\n2026-11-02,West,28800'};
+  $$('button',root).forEach(b=>b.onclick=()=>out.innerHTML=R[b.dataset.t]); })();
+
+// Operating system choice
+(function(){ let os='win'; const p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'').toLowerCase();
+  if(p.includes('mac')) os='mac'; else if(p.includes('linux')||p.includes('x11')) os='linux';
+  try{ const v=localStorage.getItem('w1-os'); if(['win','mac','linux'].includes(v)) os=v; }catch(e){}
+  const set=v=>{ document.body.classList.remove('win','mac','linux'); document.body.classList.add(v);
+    $$('.ospick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===v)); try{localStorage.setItem('w1-os',v)}catch(e){} };
+  $$('.ospick button').forEach(b=>b.onclick=()=>set(b.dataset.os)); set(os); })();
+
+// Quiz
+const Q=[
+ ['In agentic data engineering, what is your main job?',['Typing every line of SQL yourself','Setting the rules and checking the result','Waiting until the agent says it is done'],1,'You direct and verify. The agent does the typing.'],
+ ['Why did we write RULES.md?',['So the agent knows our data and what "revenue" means for us','To make the pipeline run faster','Because DuckDB needs it'],0,'Without written rules the agent has to guess your business definitions.'],
+ ['What is special about DuckDB?',['It needs a big server','It only works in the cloud','It runs inside your program and can query CSV files directly'],2,'No server and no setup. That is why it suits a laptop lab.'],
+ ['Why ask for a plan before any code?',['It is the cheapest moment to catch a misunderstanding','Agents cannot write code without one','It uses fewer files'],0,'One minute of reading can save a wrong pipeline.'],
+ ['The simple total of the amount column was ₹16,26,400. Why was it wrong?',['DuckDB added it up incorrectly','The file was too large','It included duplicates, cancelled and returned orders, and bad amounts'],2,'The real revenue was ₹12,78,100 after applying the rules.'],
+ ['Why add check.py when the agent already wrote tests?',['pytest does not work on CSV files','The agent wrote both the code and its tests, so we want an independent check','To make the folder look complete'],1,'A second method that the builder did not write is stronger evidence.']];
+(function(){ const box=$('#qz'),sc=$('.score'); const st=Q.map(()=>null);
+  Q.forEach((q,i)=>{ const d=document.createElement('div'); d.className='q';
+    d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')+'<small></small>';
+    box.appendChild(d);
+    $$('button',d).forEach(b=>b.onclick=()=>{ if(st[i]!==null) return; const j=+b.dataset.j; st[i]=j===q[2];
+      b.classList.add(st[i]?'right':'wrong'); $$('button',d)[q[2]].classList.add('right'); $('small',d).textContent=(st[i]?'Correct. ':'Not quite. ')+q[3];
+      const done=st.filter(x=>x!==null).length; sc.textContent='Score: '+st.filter(x=>x).length+' of '+done+(done===Q.length?'. Well done for finishing!':''); }); }); })();
+
+// Highlight current section in the menu
+(function(){ const links=$$('nav a'); const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.remove('on')); const a=map.get(e.target.id); if(a)a.classList.add('on'); } }),{rootMargin:'-20% 0px -70% 0px'});
+  map.forEach((a,id)=>{const el=document.getElementById(id); if(el)io.observe(el)}); })();
+</script>
+</body>
+</html>
