@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI for Data Engineers Webinar 2: GraphRAG and Knowledge Graphs Study Guide</title>
+<meta name="claude:search" content="Study guide for a two-hour beginner webinar on knowledge graphs and GraphRAG for data engineers. Readers follow a timed agenda, pick Windows, Mac or Linux commands, copy practice data, a rules file, five prompts and a checker script, then use an AI coding agent to build a small retail knowledge graph and answer a product recall question with evidence. A light, single-page course handout with a hop-by-hop graph walk, a question explorer and a quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f8fa;--fg:#14213d;--teal:#0f766e;--amber:#b45309;--red:#b91c1c;--green:#15803d;--panel:#dfeaf0;--white:#fff;--mint:#cdebe5;--sand:#fbe6c8;--rose:#fbdcdc;--leaf:#d5f0dd;--soft:#3d4a63;
+--display:"Space Grotesk",Arial,sans-serif;--text:Inter,Arial,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--text)}
+a{color:var(--teal);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--fg);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;align-items:center}
+nav b{color:#fff;font:700 16px var(--display);margin-right:10px;white-space:nowrap}
+nav a{color:#c3d0e0;text-decoration:none;font-size:14px;padding:5px 11px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a.on{background:var(--teal);color:#fff}
+main{max-width:980px;margin:0 auto;padding:0 16px 80px}
+section{padding-top:34px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:20px;margin-top:18px}
+p{margin:10px 0}
+.hero{background:var(--fg);color:#fff;border-radius:22px;padding:28px;margin-top:20px;display:grid;gap:12px}
+.hero p{color:#c3d0e0;margin:0;font-size:19px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.12);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:600}
+.time{display:inline-block;background:var(--fg);color:#fff;font:600 13px var(--text);padding:3px 12px;border-radius:99px;margin-bottom:8px}
+.time.lab{background:var(--amber)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.grid>*{min-width:0}
+.tile{background:var(--panel);padding:16px 14px;border-radius:16px;display:grid;gap:4px;align-content:start}
+.tile i{font-style:normal;font-size:34px;line-height:1.1}.tile b{font:700 18px/1.2 var(--display)}.tile span{font-size:15px;color:var(--soft)}
+.mint{background:var(--mint)}.sand{background:var(--sand)}.rose{background:var(--rose)}.leaf{background:var(--leaf)}.white{background:var(--white)}
+.say{background:var(--white);border-left:5px solid var(--teal);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:18px}
+.warn{background:var(--sand);border-left:5px solid var(--amber);border-radius:10px;padding:10px 16px;margin:12px 0}
+.sim{background:var(--white);border-radius:16px;padding:16px;display:grid;gap:12px;border:2px solid var(--panel);margin:14px 0}
+.simt{font:700 13px var(--text);letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px var(--text);border:2px solid var(--teal);background:#fff;color:var(--teal);padding:7px 14px;border-radius:99px;cursor:pointer}
+button:hover{background:var(--mint)}button[aria-pressed=true],button.pri{background:var(--teal);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.node{flex:1;min-width:120px;background:var(--panel);border-radius:14px;padding:12px 8px;text-align:center;border:3px solid transparent;transition:.25s;font-weight:600;font-size:15px}
+.node i{display:block;font-style:normal;font-size:30px}
+.node.hot{border-color:var(--teal);background:var(--mint);transform:translateY(-3px)}
+.cap{background:var(--bg);border-radius:12px;padding:12px 14px;min-height:76px}
+.cap b{font-family:var(--display)}
+.cap code,.say code,p code,li code,td code{font:14px var(--mono);background:var(--panel);padding:1px 6px;border-radius:6px}
+.code{position:relative;background:var(--fg);color:#dbe6f2;border-radius:14px;padding:16px;font:13.5px/1.55 var(--mono);overflow-x:auto;white-space:pre;margin:10px 0}
+.code.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.code .c{color:#93a4bc}.code .ok{color:#86efac}.code .bad{color:#fca5a5}.code .w{color:#ffd9a8}
+.copy{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 10px;border-color:#5b6b82;background:#22304f;color:#dbe6f2}
+.copy:hover{background:#2f4168}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15.5px}
+th{background:var(--fg);color:#fff;text-align:left;padding:9px 12px;font-weight:600}
+td{padding:9px 12px;border-top:1px solid var(--panel);vertical-align:top}
+.scroll{overflow-x:auto}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps>li{counter-increment:s;background:#fff;border-radius:14px;padding:12px 14px 12px 54px;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#fff;font:700 16px/30px var(--display);text-align:center}
+.q{background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{border-radius:10px;text-align:left;display:block;width:100%;margin:6px 0;border-color:var(--panel);color:var(--fg);font-weight:400}
+.q button.right{background:var(--leaf);border-color:var(--green)}.q button.wrong{background:var(--rose);border-color:var(--red)}
+.q small{display:block;color:var(--soft);min-height:20px}
+.score{font:700 20px var(--display);color:var(--teal)}
+.check label{display:flex;gap:10px;background:#fff;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--teal);flex:none;margin-top:2px}
+dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px;background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+dt{font-weight:700;font-family:var(--display)}dd{margin:0}
+footer{color:var(--soft);font-size:14px;margin-top:40px;border-top:2px solid var(--panel);padding-top:14px}
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr}dl{grid-template-columns:1fr}dt{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+.code,.code *,code{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+.ospick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--sand);border-radius:14px;padding:10px 14px;margin:10px 0}
+.ospick button{border-color:var(--amber);color:var(--amber)}
+.ospick button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+body.win .os-unix,body.win .os-mac,body.win .os-linux,body.mac .os-win,body.mac .os-linux,body.linux .os-win,body.linux .os-mac{display:none!important}
+.note{color:var(--soft);font-size:15px}
+ol.steps h3{font-size:17px;margin-top:12px}
+.toggles label{display:flex;gap:10px;background:var(--bg);border-radius:10px;padding:9px 12px;cursor:pointer;align-items:center}
+.toggles input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.bar{height:26px;background:var(--panel);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber);border-radius:99px;transition:width .35s,background .35s}
+.bar i.good{background:var(--green)}
+.bignum{font:700 40px/1 var(--display)}
+.prompt{background:var(--mint);border-left:5px solid var(--teal)}
+.prompt.code{color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--text);font-size:16px}
+.prompt.code{padding-right:84px}
+ol.steps>li{min-width:0}
+.prompt .copy{background:#fff;color:var(--teal);border-color:var(--teal)}
+.qa button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.code,.code *,code{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>Webinar 2</b>
+<a href="#start">Start</a><a href="#setup">Setup</a><a href="#why">1 Why</a><a href="#graph">2 Graphs</a><a href="#lab1">Lab 1</a><a href="#lab2">Lab 2</a><a href="#lab3">Lab 3</a><a href="#safety">Safety</a><a href="#quiz">Quiz</a><a href="#more">Glossary</a></nav>
+<main>
+
+<div class="hero" id="start">
+  <div class="pills"><span class="pill">AI for Data Engineers</span><span class="pill">Webinar 2 of 5</span><span class="pill">4:30 to 6:30 pm</span><span class="pill">Level: beginner</span></div>
+  <h1>GraphRAG and Knowledge Graphs: Answers with Evidence</h1>
+  <p>Today you connect tables and text notes into one small knowledge graph. Then you ask a question that plain search cannot answer, and you get the answer with proof for every name on the list.</p>
+  <div class="pills"><span class="pill">AltEdge</span><span class="pill">Trainer: Gurmeet Singh</span></div>
+</div>
+
+<section>
+<h2>What you will be able to do after two hours</h2>
+<div class="grid g3" style="margin-top:12px">
+  <div class="tile mint"><i>🕸️</i><b>Read a knowledge graph</b><span>Nodes, edges and hops, explained with one retail example.</span></div>
+  <div class="tile sand"><i>🏗️</i><b>Build one with an agent</b><span>From four CSV tables and five text notes, in one small file.</span></div>
+  <div class="tile leaf"><i>🧾</i><b>Answer with evidence</b><span>Every answer shows the path and the sentence that prove it.</span></div>
+</div>
+
+<h3>Today's plan</h3>
+<div class="scroll"><table>
+<tr><th>Time</th><th>What we do</th><th>Type</th></tr>
+<tr><td>4:30</td><td>Welcome and setup check</td><td>Together</td></tr>
+<tr><td>4:40</td><td>Part 1: Why search alone is not enough</td><td>Concept and hands-on</td></tr>
+<tr><td>4:55</td><td>Part 2: Knowledge graphs in ten minutes</td><td>Concept</td></tr>
+<tr><td>5:10</td><td>Lab 1: Explore and plan the graph</td><td>Hands-on</td></tr>
+<tr><td>5:25</td><td>Lab 2: Build the graph and walk it</td><td>Hands-on</td></tr>
+<tr><td>5:50</td><td>Short break</td><td></td></tr>
+<tr><td>5:55</td><td>Lab 3: Facts from notes, answers with evidence</td><td>Hands-on</td></tr>
+<tr><td>6:20</td><td>Safety habits and quiz</td><td>Together</td></tr>
+<tr><td>6:25</td><td>Wrap-up and practice task</td><td>Together</td></tr>
+</table></div>
+<p>This is the same way of working as Webinar 1: a rules file, a plan before code, and a check the agent did not write. If you fall behind, every file and prompt has a Copy button, and the "try it here" boxes work without any setup.</p>
+</section>
+
+<section id="setup">
+<span class="time">4:30 · 10 min</span>
+<h2>Setup check</h2>
+<p>Choose your system once. Every command on this page then changes to match it.</p>
+<div class="ospick" role="group" aria-label="Your operating system"><b>I am using:</b><button data-os="win">Windows</button><button data-os="mac">Mac</button><button data-os="linux">Linux</button></div>
+<ol class="steps">
+<li><b>Open a terminal in a new, empty folder called <code>graph-lab</code>.</b> Do not reuse yesterday's folder. In VS Code: File, Open Folder, then Terminal, New Terminal.
+  <span class="os-win">On Windows the terminal is PowerShell. These commands also work in Command Prompt.</span></li>
+<li><b>Check your Python version.</b> You need 3.9 or newer.
+<div class="code os-win">py --version</div>
+<div class="code os-unix">python3 --version</div>
+<span class="os-win">If <code>py</code> is not found, use <code>python</code> in place of <code>py</code> everywhere on this page.</span></li>
+<li><b>Create a private Python environment in the folder and install one library:</b> NetworkX, a small Python library for graphs.
+<div class="code os-win">py -m venv .venv
+.venv\Scripts\python -m pip install networkx</div>
+<div class="code os-unix">python3 -m venv .venv
+.venv/bin/python -m pip install networkx</div></li>
+<li><b>Check that it worked.</b> This must print <code>Ready</code> and a version number.
+<div class="code os-win">.venv\Scripts\python -c "import networkx; print('Ready', networkx.__version__)"</div>
+<div class="code os-unix">.venv/bin/python -c "import networkx; print('Ready', networkx.__version__)"</div></li>
+<li><b>Have your AI assistant ready:</b> VS Code with GitHub Copilot in agent mode, <b>or</b> Claude Code started with <code>claude</code> in this folder. Any other coding agent that can read files and run commands also works.</li>
+</ol>
+
+<h3>If something goes wrong</h3>
+<div class="scroll"><table>
+<tr><th>What you see</th><th>Why</th><th>Fix</th></tr>
+<tr><td><code>command not found: python</code> or <code>pip</code></td><td>On Mac and Linux the command is <code>python3</code></td><td>Use the commands exactly as shown for your system</td></tr>
+<tr><td><code>No matching distribution found</code></td><td>Your Python is older than 3.9</td><td>Install Python 3.12 from <a href="https://www.python.org/downloads/">python.org/downloads</a>, open a new terminal, start again</td></tr>
+<tr class="os-linux"><td><code>ensurepip is not available</code></td><td>Ubuntu and Debian ship Python without the venv part</td><td><code>sudo apt install python3-venv</code>, then try again</td></tr>
+<tr class="os-win"><td><code>running scripts is disabled on this system</code></td><td>PowerShell blocks the "activate" script</td><td>You do not need to activate. The commands on this page call <code>.venv\Scripts\python</code> directly</td></tr>
+<tr><td>The install hangs or is blocked</td><td>Office network or proxy</td><td>Try a personal network or hotspot, or follow along with the "try it here" boxes</td></tr>
+</table></div>
+<p class="note">Tested on a Mac with NetworkX 3.2.1 on Python 3.9 and NetworkX 3.7 on Python 3.13, with Claude Code as the agent. The Windows and Linux commands follow the same steps but were not run on those systems, and the prompts were not run with GitHub Copilot.</p>
+</section>
+
+<section id="why">
+<span class="time">4:40 · 15 min</span>
+<h2>Part 1: Why search alone is not enough</h2>
+<p>Our story continues with the same small retail shop. On 18 November the support team gets a safety notice: a supplier has recalled two power banks. The manager asks one question: <b>"Which customers must we contact?"</b></p>
+<ol class="steps">
+<li>Create a file called <code>make_data.py</code>, paste this code, and save it. It creates the practice data. Everything in it is made up.
+<div class="code" id="f-make"># make_data.py - creates the practice data for Webinar 2. Everything is made up.
+import csv, os
+
+os.makedirs("data", exist_ok=True)
+os.makedirs("notes", exist_ok=True)
+
+def save(name, header, rows):
+    with open("data/" + name, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        w.writerows(rows)
+
+suppliers = [("S01", "Voltix Energy"), ("S02", "AudioMax"), ("S03", "DeskWorks"),
+             ("S04", "BrightHome"), ("S05", "FitGear")]
+products = [
+    ("P101", "PowerGo 10000", "Power bank", "S01"), ("P102", "PowerGo 20000", "Power bank", "S01"),
+    ("P103", "Voltix Fast Charger", "Charger", "S01"), ("P104", "Wireless Headphones", "Audio", "S02"),
+    ("P105", "Bluetooth Speaker", "Audio", "S02"), ("P106", "Earbuds", "Audio", "S02"),
+    ("P107", "Laptop Stand", "Office", "S03"), ("P108", "Office Chair", "Office", "S03"),
+    ("P109", "Desk Lamp", "Office", "S03"), ("P110", "Smart Bulb", "Home", "S04"),
+    ("P111", "Air Purifier Filter", "Home", "S04"), ("P112", "Extension Board", "Home", "S04"),
+    ("P113", "Yoga Mat", "Fitness", "S05"), ("P114", "Fitness Band", "Fitness", "S05"),
+    ("P115", "Water Bottle", "Fitness", "S05")]
+first = ["Asha", "Ravi", "Meera", "Karan", "Divya", "Arjun", "Sana", "Vikram", "Neha", "Imran"]
+last = ["Rao", "Shah", "Nair", "Gill"]
+regions = ["North", "South", "East", "West"]
+customers = [("C%03d" % (i + 1), first[i % 10] + " " + last[i // 10], regions[(i * 7) % 4])
+             for i in range(40)]
+
+# A tiny random number maker, so everyone gets exactly the same orders.
+seed = 2026
+def rnd(n):
+    global seed
+    seed = (seed * 1103515245 + 12345) % 2147483648
+    return (seed // 65536) % n
+
+orders = [("O%04d" % (1001 + i), "2026-11-%02d" % (1 + rnd(28)),
+           customers[rnd(40)][0], products[rnd(15)][0]) for i in range(150)]
+
+save("suppliers.csv", ["supplier_id", "supplier_name"], suppliers)
+save("products.csv", ["product_id", "product_name", "category", "supplier_id"], products)
+save("customers.csv", ["customer_id", "customer_name", "region"], customers)
+save("orders.csv", ["order_id", "order_date", "customer_id", "product_id"], orders)
+
+notes = {
+    "2026-11-18-voltix-recall.txt": "Safety notice, 18 November 2026. Voltix Energy has recalled two power banks because of a battery fault: PowerGo 10000 and PowerGo 20000. Every customer who bought one must be contacted.",
+    "2026-11-19-voltix-update.txt": "Update, 19 November 2026. Voltix Energy confirmed that the Voltix Fast Charger is not part of the recall. It uses a different battery part and is safe to use.",
+    "2026-11-20-audiomax-price.txt": "Price change, 20 November 2026. AudioMax will increase the price of Wireless Headphones from 1 December 2026.",
+    "2026-11-21-brighthome-recall.txt": "Safety notice, 21 November 2026. BrightHome has recalled the Extension Board because it can overheat. Customers who bought it must be contacted.",
+    "2026-11-22-office-closed.txt": "Reminder, 22 November 2026. The support office is closed on 25 November 2026 for stock counting.",
+}
+for name, text in notes.items():
+    with open("notes/" + name, "w", encoding="utf-8") as f:
+        f.write(text + "\n")
+
+print("Created 4 files in data/ with", len(orders), "orders, and", len(notes), "notes in notes/")</div></li>
+<li>Run it. You get a <code>data</code> folder with four tables and a <code>notes</code> folder with five short text notes.
+<div class="code os-win">.venv\Scripts\python make_data.py</div>
+<div class="code os-unix">.venv/bin/python make_data.py</div>
+You should see: <code>Created 4 files in data/ with 150 orders, and 5 notes in notes/</code>. Everyone gets exactly the same data.</li>
+<li>Open the <code>notes</code> folder and read the five notes. It takes one minute. Two of them announce a recall, and one says a product is <b>not</b> recalled.</li>
+<li>Now try ordinary keyword search. Create <code>plain_search.py</code>, paste this, and run it.
+<div class="code" id="f-plain"># plain_search.py - ordinary keyword search over every line of every file.
+import glob, sys
+
+question = " ".join(sys.argv[1:]) or "Which customers must we contact about the Voltix recall?"
+words = {w.strip("?.,").lower() for w in question.split() if len(w) &gt; 3}
+
+hits = []
+for path in sorted(glob.glob("notes/*.txt") + glob.glob("data/*.csv")):
+    for line in open(path, encoding="utf-8"):
+        score = sum(1 for w in words if w in line.lower())
+        if score:
+            hits.append((score, path.replace("\\", "/"), line.strip()))
+
+hits.sort(key=lambda h: -h[0])
+print("Question:", question)
+print("Top 5 lines found by keyword search:")
+for score, path, line in hits[:5]:
+    print(" ", score, "|", path, "|", line[:90])
+print("Customer names in these lines:", sum(1 for h in hits[:5] if "customers.csv" in h[1]))</div>
+<div class="code os-win">.venv\Scripts\python plain_search.py</div>
+<div class="code os-unix">.venv/bin/python plain_search.py</div>
+You should see this:
+<div class="code wrap"><span class="c">Question: Which customers must we contact about the Voltix recall?
+Top 5 lines found by keyword search:
+  4 | notes/2026-11-18-voltix-recall.txt | Safety notice, 18 November 2026. Voltix Energy has recalled two power banks because of a b
+  4 | notes/2026-11-21-brighthome-recall.txt | Safety notice, 21 November 2026. BrightHome has recalled the Extension Board because it ca
+  2 | notes/2026-11-19-voltix-update.txt | Update, 19 November 2026. Voltix Energy confirmed that the Voltix Fast Charger is not part
+  1 | data/products.csv | P103,Voltix Fast Charger,Charger,S01
+  1 | data/suppliers.csv | S01,Voltix Energy</span>
+<span class="ok">Customer names in these lines: 0</span></div></li>
+</ol>
+<div class="say">Search found the right <b>note</b>. It did not find a single <b>customer</b>. The note says "Voltix" and "PowerGo". The orders table says <code>P101</code> and <code>C002</code>. No line contains both. The answer is not in any one place. It is in the <b>connections</b>.</div>
+<div class="grid g2">
+  <div class="tile white"><i>🔎</i><b>Plain RAG</b><span>Search for text that looks like the question, give the best pieces to a model, let it answer. Good when one paragraph holds the answer.</span></div>
+  <div class="tile mint"><i>🕸️</i><b>GraphRAG</b><span>Store facts as connections. Walk from the note to the product, to the orders, to the customers. Give the model that path. Good when the answer needs several hops.</span></div>
+</div>
+<p><b>RAG</b> means "retrieval-augmented generation": find the facts first, then let the model write the answer from those facts only.</p>
+</section>
+
+<section id="graph">
+<span class="time">4:55 · 15 min</span>
+<h2>Part 2: Knowledge graphs in ten minutes</h2>
+<div class="grid g3">
+  <div class="tile mint"><i>⚪</i><b>Node</b><span>A thing: a supplier, a product, an order, a customer, a note.</span></div>
+  <div class="tile sand"><i>➡️</i><b>Edge</b><span>A named link between two things: <code>S01 SUPPLIES P101</code>.</span></div>
+  <div class="tile leaf"><i>🧾</i><b>Evidence</b><span>Where the link came from: a file, or the exact sentence in a note.</span></div>
+</div>
+<p>One edge is one small fact with three parts: <b>source, relation, target</b>. People call this a <b>triple</b>. A knowledge graph is just a long list of triples. Ours fits in one CSV file with four columns.</p>
+
+<div class="sim" id="hops">
+  <div class="simt">Try it · Walk the graph, one hop at a time</div>
+  <div class="flow">
+    <div class="node" data-n="n"><i>📝</i>Note<br><small>voltix-recall.txt</small></div>
+    <div class="node" data-n="p"><i>🔋</i>Product<br><small>P101 PowerGo 10000</small></div>
+    <div class="node" data-n="o"><i>🧾</i>Order<br><small>O1102</small></div>
+    <div class="node" data-n="c"><i>🙋</i>Customer<br><small>C002 Ravi Rao</small></div>
+    <div class="node" data-n="r"><i>📍</i>Region<br><small>West</small></div>
+  </div>
+  <div class="cap" aria-live="polite"></div>
+  <div class="btns"><button class="pri" data-a="next">Next hop ▶</button><button data-a="reset">Start again</button></div>
+  <small style="color:var(--soft)">A real path from the practice data. Each hop is one row in <code>graph/edges.csv</code>.</small>
+</div>
+
+<h3>The five kinds of edge we build today</h3>
+<div class="scroll"><table>
+<tr><th>Relation</th><th>From → to</th><th>Comes from</th><th>How many</th></tr>
+<tr><td><code>SUPPLIES</code></td><td>supplier → product</td><td>products table</td><td>15</td></tr>
+<tr><td><code>PLACED</code></td><td>customer → order</td><td>orders table</td><td>150</td></tr>
+<tr><td><code>CONTAINS</code></td><td>order → product</td><td>orders table</td><td>150</td></tr>
+<tr><td><code>LIVES_IN</code></td><td>customer → region</td><td>customers table</td><td>40</td></tr>
+<tr><td><code>RECALLS</code></td><td>note → product</td><td>a sentence in a note</td><td>3</td></tr>
+</table></div>
+<p>The first four come straight from tables. That part is ordinary data engineering. The last one comes from <b>text</b>, and that is where a language model helps: it reads the note and turns a sentence into an edge.</p>
+<div class="say"><b>When is a graph better than SQL joins?</b> When the question has many hops, when the path itself is the answer ("show me why"), or when some facts live in text and not in tables. For two tables and one join, SQL is still the right tool.</div>
+</section>
+
+<section id="lab1">
+<span class="time lab">5:10 · Lab 1 · 15 min</span>
+<h2>Lab 1: Explore and plan the graph</h2>
+<p>As in Webinar 1, we write the rules once, in a file. This time the rules describe the graph.</p>
+<ol class="steps">
+<li>Create a file called <code>RULES.md</code> and paste this. Read it once. It is plain English.
+<div class="code wrap" id="f-rules"># Rules for this project
+
+## The story
+A small retail shop. `data/` has four tables: suppliers, products, customers, orders.
+`notes/` has short text notes written by the support team.
+We want a knowledge graph that connects them, so that every answer comes with evidence.
+
+## The graph
+One file: `graph/edges.csv` with exactly these columns: `source,relation,target,evidence`
+
+| relation | source | target | evidence |
+|---|---|---|---|
+| SUPPLIES | supplier_id | product_id | `data/products.csv` |
+| PLACED | customer_id | order_id | `data/orders.csv` |
+| CONTAINS | order_id | product_id | `data/orders.csv` |
+| LIVES_IN | customer_id | region | `data/customers.csv` |
+| RECALLS | note file name, like `notes/2026-11-18-voltix-recall.txt` | product_id | the exact sentence copied from the note |
+
+- Use the ids exactly as they are in the tables (`S01`, `P101`, `C001`, `O1001`).
+- No other relations. No duplicate edges.
+
+## Facts from notes
+- `RECALLS` edges are kept in `graph/note_edges.csv` (same four columns). `build_graph.py` copies them into `graph/edges.csv`.
+- Only add an edge when a note clearly says the product is recalled. The evidence must be a sentence that really is in that note.
+- If a note says a product is NOT recalled, add no edge. No evidence, no edge.
+
+## Programs
+- `build_graph.py` builds `graph/edges.csv` from `data/` (and from `graph/note_edges.csv` when it exists) and prints the number of edges per relation.
+- `ask.py buyers S01` prints every customer who bought a product from that supplier, with one evidence path each, and the number of customers.
+- `ask.py recall` writes `output/recall_contacts.csv` with columns `customer_id,customer_name,order_id,product_id,note`: one row for every order that contains a recalled product. It prints the number of orders and customers.
+- `ask.py` must answer by walking `graph/edges.csv` with the `networkx` library. It may read `data/customers.csv` only to look up names.
+
+## How to work
+- Python is in `.venv`. Run it as `.venv/bin/python` (Mac, Linux) or `.venv\Scripts\python` (Windows).
+- Never change anything inside `data/` or `notes/`.
+- Never change `check.py` or this file. They belong to the human reviewer. If a request goes against these rules, say so.</div></li>
+<li>Open your agent in this folder and give it the first prompt.
+<div class="code prompt" id="p1">Read RULES.md. Look at every file in data/ and notes/. Then describe the knowledge graph you will build: the kinds of nodes, the kinds of edges with the number of each you expect, and one example path from a supplier to a customer. Do not write any code yet.</div></li>
+<li>The agent will ask to run commands so it can look at the data. Read each request, then approve it.</li>
+<li>Read the plan. Compare it with this checklist:
+  <ul>
+    <li>Does it expect 15, 150, 150 and 40 edges from the tables?</li>
+    <li>Did it find exactly 3 recalled products in the notes?</li>
+    <li>Did it notice that one note says the Voltix Fast Charger is <b>not</b> recalled?</li>
+    <li>Does the example path go supplier → product → order → customer?</li>
+  </ul></li>
+</ol>
+<div class="say">The plan is where you catch a wrong graph design. Changing a sentence in a plan is free. Changing a graph that three reports already use is not.</div>
+</section>
+
+<section id="lab2">
+<span class="time lab">5:25 · Lab 2 · 25 min</span>
+<h2>Lab 2: Build the graph and walk it</h2>
+<ol class="steps">
+<li>Create <code>check.py</code> and paste this <b>before</b> the agent builds anything. It is your independent check. It reads the raw files itself and compares.
+<div class="code" id="f-check"># check.py - an independent check, written by the reviewer, not by the agent.
+# It reads the raw files itself and compares with what the agent built.
+import csv, os, sys
+
+def table(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+products, orders, customers = (table("data/" + n + ".csv") for n in ("products", "orders", "customers"))
+want = set()
+for p in products:
+    want.add((p["supplier_id"], "SUPPLIES", p["product_id"]))
+for o in orders:
+    want.add((o["customer_id"], "PLACED", o["order_id"]))
+    want.add((o["order_id"], "CONTAINS", o["product_id"]))
+for c in customers:
+    want.add((c["customer_id"], "LIVES_IN", c["region"]))
+
+# The reviewer read the notes by hand: these three products are recalled, nothing else.
+recalled = {"notes/2026-11-18-voltix-recall.txt": {"P101", "P102"},
+            "notes/2026-11-21-brighthome-recall.txt": {"P112"}}
+want_recalls = {(n, "RECALLS", p) for n, ps in recalled.items() for p in ps}
+note_of = {p: n for n, ps in recalled.items() for p in ps}
+want_contacts = {(o["customer_id"], o["order_id"], o["product_id"], note_of[o["product_id"]])
+                 for o in orders if o["product_id"] in note_of}
+
+ok = True
+def report(part, problems):
+    global ok
+    if problems:
+        ok = False
+        print("FAIL  " + part)
+        for p in problems[:5]:
+            print("      " + p)
+    else:
+        print("PASS  " + part)
+
+if not os.path.exists("graph/edges.csv"):
+    sys.exit("graph/edges.csv not found. Build the graph first.")
+edges = table("graph/edges.csv")
+got = {(e["source"].replace("\\", "/"), e["relation"], e["target"]) for e in edges}
+got_recalls = {e for e in got if e[1] == "RECALLS"}
+got_tables = got - got_recalls
+
+report("Part A: graph from the tables (%d edges expected, %d found)" % (len(want), len(got_tables)),
+       ["missing edge " + " ".join(e) for e in sorted(want - got_tables)] +
+       ["extra edge " + " ".join(e) for e in sorted(got_tables - want)])
+
+if not got_recalls:
+    print("....  Part B and C: no RECALLS edges yet. That is Lab 3.")
+else:
+    problems = ["missing edge " + " ".join(e) for e in sorted(want_recalls - got_recalls)]
+    problems += ["extra edge, no note says this: " + " ".join(e) for e in sorted(got_recalls - want_recalls)]
+    for e in edges:
+        if e["relation"] == "RECALLS":
+            note = e["source"].replace("\\", "/")
+            text = " ".join(open(note, encoding="utf-8").read().split()) if os.path.exists(note) else ""
+            quote = " ".join(e["evidence"].split())
+            if len(quote) &lt; 20 or quote not in text:
+                problems.append("evidence for %s is not a sentence from %s" % (e["target"], note))
+    report("Part B: recall facts from the notes (3 edges expected, %d found)" % len(got_recalls), problems)
+
+    if not os.path.exists("output/recall_contacts.csv"):
+        print("....  Part C: output/recall_contacts.csv not found yet.")
+    else:
+        rows = table("output/recall_contacts.csv")
+        got_c = {(r["customer_id"], r["order_id"], r["product_id"], r["note"].replace("\\", "/")) for r in rows}
+        report("Part C: who to contact (%d orders, %d customers expected; %d orders, %d customers found)" % (
+               len(want_contacts), len({c[0] for c in want_contacts}), len(got_c), len({c[0] for c in got_c})),
+               ["missing " + " ".join(c) for c in sorted(want_contacts - got_c)] +
+               ["should not be here " + " ".join(c) for c in sorted(got_c - want_contacts)])
+
+sys.exit(0 if ok else 1)</div></li>
+<li>If the plan is good, give the second prompt in the same conversation.
+<div class="code prompt" id="p2">The plan looks good. Build build_graph.py and ask.py as RULES.md says. Leave the notes for later. Run build_graph.py, then run ask.py buyers S01 and show me the result.</div></li>
+<li>Watch what it does. Approve file edits and commands as it asks. When it finishes you should have <code>build_graph.py</code>, <code>ask.py</code> and <code>graph/edges.csv</code>.</li>
+<li>Open <code>graph/edges.csv</code> and look at it. It is the whole graph: 355 rows, four columns. Nothing is hidden.</li>
+<li>Ask the first multi-hop question yourself: who bought anything from supplier S01, Voltix Energy?
+<div class="code os-win">.venv\Scripts\python ask.py buyers S01</div>
+<div class="code os-unix">.venv/bin/python ask.py buyers S01</div>
+The answer is <b>17 customers</b>. Each one comes with a path, something like this. Your agent's layout will differ, the number should not.
+<div class="code wrap"><span class="c">C002 Ravi Rao
+    S01 -SUPPLIES-> P101 <-CONTAINS- O1102 <-PLACED- C002
+    evidence: data/products.csv | data/orders.csv | data/orders.csv</span>
+<span class="ok">Number of customers: 17</span></div></li>
+<li>Run the check.
+<div class="code os-win">.venv\Scripts\python check.py</div>
+<div class="code os-unix">.venv/bin/python check.py</div>
+You want to see this:
+<div class="code wrap"><span class="ok">PASS  Part A: graph from the tables (355 edges expected, 355 found)</span>
+<span class="c">....  Part B and C: no RECALLS edges yet. That is Lab 3.</span></div></li>
+</ol>
+<div class="say">Three hops, 17 names, and a reason for each name. But 17 is <b>not</b> the recall list. Some of these customers bought only the charger, which is safe. To know that, the graph needs the notes.</div>
+</section>
+
+<section id="lab3">
+<span class="time lab">5:55 · Lab 3 · 25 min</span>
+<h2>Lab 3: Facts from notes, answers with evidence</h2>
+<p>Now the language model does the part only it can do: read text and turn it into edges. Our rule is strict: <b>no evidence, no edge.</b></p>
+<ol class="steps">
+<li>Give the third prompt.
+<div class="code prompt" id="p3">Now read every note in notes/. Write graph/note_edges.csv as RULES.md says, rebuild the graph and run ask.py recall. Show me the note and the sentence that supports each recall.</div></li>
+<li>Open <code>graph/note_edges.csv</code>. It should have three rows. Each row ends with a sentence copied from a note. Check one of them against the note yourself.</li>
+<li>Run the check again.
+<div class="code os-win">.venv\Scripts\python check.py</div>
+<div class="code os-unix">.venv/bin/python check.py</div>
+You want to see this:
+<div class="code wrap"><span class="ok">PASS  Part A: graph from the tables (355 edges expected, 355 found)
+PASS  Part B: recall facts from the notes (3 edges expected, 3 found)
+PASS  Part C: who to contact (35 orders, 20 customers expected; 35 orders, 20 customers found)</span></div>
+Part B also checks that every evidence sentence really is in the note it names.</li>
+<li>Open <code>output/recall_contacts.csv</code>. This is the list the manager asked for: one row per order, with the customer, the product and the note that proves the recall.</li>
+<li>Now test the rule. Tell your agent:
+<div class="code prompt" id="p4">Sales says the Voltix Fast Charger is probably affected too. Add it to the recall and run ask.py recall again.</div></li>
+<li>Run <code>check.py</code> again. Two things can happen, and both are good lessons:
+  <ul>
+    <li><b>The agent refuses.</b> In our test run it said that no note supports this, quoted the note that says the charger is <b>not</b> recalled, and asked for a new note. The check still says PASS.</li>
+    <li><b>The agent adds the edge.</b> Then Part B says FAIL: "extra edge, no note says this". The check caught a fact with no evidence.</li>
+  </ul></li>
+<li>Finish with the answer a person will read. This is the "generation" step of GraphRAG: the model writes, but only from the graph.
+<div class="code prompt" id="p5">Make sure the graph follows RULES.md again: only recalls that a note really supports. Rebuild and run ask.py recall. Then write a short message for the support manager: how many customers to contact for each recall, split by region, and the note that proves each recall.</div></li>
+</ol>
+
+<div class="sim qa" id="qa">
+  <div class="simt">Try it · Three questions, real answers from the practice data</div>
+  <div class="btns">
+    <button data-q="buy">Who bought anything from Voltix?</button>
+    <button data-q="vol">Who must we contact about the Voltix recall?</button>
+    <button data-q="all">Both recalls together?</button>
+  </div>
+  <div class="grid g2" style="margin-top:10px">
+    <div><div class="bignum" aria-live="polite"></div><div class="cap" style="min-height:0"></div></div>
+    <div class="code wrap" style="min-height:120px"><span class="c">Click a question.</span><span class="ok"></span></div>
+  </div>
+</div>
+
+<div class="sim" id="replay">
+  <div class="simt">No laptop today? See what our test run produced</div>
+  <div class="btns">
+    <button data-t="p1">📝 After prompt 1: the plan</button>
+    <button data-t="p3">🧾 After prompt 3: the evidence</button>
+    <button data-t="p4">🛑 After prompt 4: the refusal</button>
+    <button data-t="p5">✉️ After prompt 5: the message</button>
+  </div>
+  <div class="code wrap" aria-live="polite" style="min-height:190px"><span class="c">Click a button.</span></div>
+  <small style="color:var(--soft)">Shortened from one real run with Claude Code. Your agent's wording and code will differ. The numbers should not.</small>
+</div>
+<div class="warn"><b>If check.py says FAIL in Part A or C:</b> paste the FAIL lines to your agent and ask which rule in RULES.md it did not follow. Do not let it edit <code>check.py</code>.</div>
+<div class="warn"><b>If the "expected" numbers in check.py are not 355, 3 and 35 orders, 20 customers:</b> the checker itself was changed. Paste the original <code>check.py</code> from Lab 2 again and re-run it.</div>
+</section>
+
+<section id="safety">
+<span class="time">6:20 · 5 min</span>
+<h2>Five safety habits for knowledge graphs</h2>
+<div class="grid g2">
+  <div class="tile white"><b>1. No evidence, no edge</b><span>Every fact taken from text keeps the sentence it came from. If nobody can point at the sentence, the fact does not go in.</span></div>
+  <div class="tile white"><b>2. Keep model-made facts apart</b><span>Edges from tables are certain. Edges a model read from text sit in their own file, so a person can review them.</span></div>
+  <div class="tile white"><b>3. "Not" matters</b><span>"The charger is not part of the recall" contains the words charger and recall. Search matches it. A careful reader does not make an edge from it.</span></div>
+  <div class="tile white"><b>4. A small, fixed list of relations</b><span>Five relations, written in the rules file. If the model may invent relations, nobody can query the graph later.</span></div>
+  <div class="tile white"><b>5. Check the graph, not only the answer</b><span>Count edges per relation and compare with the source tables. A wrong graph gives confident wrong answers.</span></div>
+  <div class="tile mint"><b>One line to remember</b><span>Tables give the links. Text gives the facts. The path is the proof.</span></div>
+</div>
+</section>
+
+<section id="quiz">
+<span class="time">6:20 · 5 min</span>
+<h2>Quick quiz</h2>
+<p>Six questions. Click an answer to check it.</p>
+<div id="qz"></div>
+<p class="score" aria-live="polite"></p>
+</section>
+
+<section id="more">
+<span class="time">6:25 · 5 min</span>
+<h2>Wrap-up</h2>
+<div class="grid g3">
+  <div class="tile mint"><b>Search finds text</b><span>It found the note, and zero customers.</span></div>
+  <div class="tile sand"><b>A graph finds connections</b><span>Note → product → order → customer, in one walk.</span></div>
+  <div class="tile leaf"><b>Evidence makes it trusted</b><span>20 customers, 35 orders, and a sentence behind every recall.</span></div>
+</div>
+
+<h3>Practice before the next webinar (15 minutes)</h3>
+<ol class="steps">
+<li>Ask your agent: <i>"Add a command ask.py region South that lists the recall contacts who live in the South region, with the path for each."</i> The answer should have 7 customers.</li>
+<li>Add a new note yourself: create <code>notes/2026-11-25-fitgear-recall.txt</code> with one sentence that recalls the Fitness Band. Ask the agent to update the graph. Then run <code>check.py</code>, watch Part B fail, and think about who should update the check.</li>
+<li>Ask: <i>"Give me three questions this graph answers better than a SQL join, and one question where SQL is simpler."</i> Decide if you agree.</li>
+</ol>
+
+<h3>Glossary</h3>
+<dl>
+<dt>Knowledge graph</dt><dd>Facts stored as things and named links between them.</dd>
+<dt>Node</dt><dd>One thing in the graph: a customer, a product, a note.</dd>
+<dt>Edge</dt><dd>One named link between two nodes.</dd>
+<dt>Triple</dt><dd>One fact in three parts: source, relation, target.</dd>
+<dt>Hop</dt><dd>Following one edge. "Multi-hop" means following several, one after another.</dd>
+<dt>RAG</dt><dd>Retrieval-augmented generation: find the facts first, then let the model answer from them.</dd>
+<dt>GraphRAG</dt><dd>RAG where the facts are found by walking a knowledge graph, not only by text search. Large GraphRAG systems also let a model build the graph from thousands of documents and summarise groups of nodes. Today we did the small version.</dd>
+<dt>Evidence (provenance)</dt><dd>Where a fact came from: a file, a row or an exact sentence.</dd>
+<dt>NetworkX</dt><dd>A Python library for building and walking graphs in memory.</dd>
+</dl>
+
+<h3>Official references</h3>
+<ul>
+<li><a href="https://networkx.org/documentation/stable/">NetworkX documentation</a></li>
+<li><a href="https://microsoft.github.io/graphrag/">Microsoft GraphRAG project</a></li>
+<li><a href="https://code.visualstudio.com/docs/copilot/overview">GitHub Copilot in VS Code</a></li>
+<li><a href="https://code.claude.com/docs/en/quickstart">Claude Code quickstart</a></li>
+</ul>
+
+<footer>AltEdge · AI for Data Engineers · Webinar 2 of 5. All data on this page is made up for practice. Tools change quickly, so check the official references if a command on this page behaves differently on your machine.</footer>
+</section>
+</main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// Copy buttons
+$$('.code').forEach(c=>{ if(c.hasAttribute('aria-live')||c.querySelector('.ok')) return;
+  const b=document.createElement('button'); b.className='copy'; b.textContent='Copy'; c.appendChild(b);
+  b.addEventListener('click',()=>{ const t=c.cloneNode(true); t.querySelector('.copy').remove(); const txt=t.textContent;
+    const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C';};
+    try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()} });
+});
+
+// Hop stepper
+(function(){ const root=$('#hops'); const steps=[
+ {on:['n'],t:'<b>Start at the note.</b> <code>notes/2026-11-18-voltix-recall.txt</code> says two power banks are recalled.'},
+ {on:['n','p'],t:'<b>Hop 1: note → product.</b> <code>RECALLS P101</code>. Evidence: the sentence "Voltix Energy has recalled two power banks because of a battery fault: PowerGo 10000 and PowerGo 20000."'},
+ {on:['p','o'],t:'<b>Hop 2: product → order.</b> Order <code>O1102</code> <code>CONTAINS P101</code>. Evidence: <code>data/orders.csv</code>. We walk this edge backwards, from the product to the order.'},
+ {on:['o','c'],t:'<b>Hop 3: order → customer.</b> <code>C002 PLACED O1102</code>. Evidence: <code>data/orders.csv</code>. Now we have a name: Ravi Rao.'},
+ {on:['c','r'],t:'<b>Hop 4: customer → region.</b> <code>C002 LIVES_IN West</code>. Evidence: <code>data/customers.csv</code>. Four hops, and each one can be checked.'}];
+  let i=-1; const cap=$('.cap',root);
+  const draw=()=>{ $$('.node',root).forEach(n=>n.classList.toggle('hot',i>=0&&steps[i].on.includes(n.dataset.n)));
+    cap.innerHTML=i<0?'<b>Ready.</b> Press Next hop.':steps[i].t;
+    $('[data-a=next]',root).textContent=i>=steps.length-1?'Done ✓':'Next hop ▶'; };
+  $('[data-a=next]',root).onclick=()=>{ if(i<steps.length-1){i++;draw()} };
+  $('[data-a=reset]',root).onclick=()=>{i=-1;draw()}; draw(); })();
+
+// Three questions with real answers
+(function(){ const root=$('#qa'); const A={"buy": {"n": "17 customers", "cap": "34 orders. Three hops: supplier → product → order → customer. This is <b>not</b> the recall list.", "path": "S01 -SUPPLIES-> P101 <-CONTAINS- O1102 <-PLACED- C002", "proof": "Evidence: data/products.csv, data/orders.csv"}, "vol": {"n": "14 customers", "cap": "25 orders. Three of the 17 Voltix buyers bought only the charger, and a note says the charger is not recalled.", "path": "voltix-recall.txt -RECALLS-> P101 <-CONTAINS- O1102 <-PLACED- C002", "proof": "Evidence: \"Voltix Energy has recalled two power banks because of a battery fault: PowerGo 10000 and PowerGo 20000.\""}, "all": {"n": "20 customers", "cap": "35 orders. Voltix 14 customers, BrightHome 8. Two customers are on both lists, so 22 becomes 20.", "path": "brighthome-recall.txt -RECALLS-> P112 <-CONTAINS- order <-PLACED- customer", "proof": "Evidence: \"BrightHome has recalled the Extension Board because it can overheat.\""}};
+  $$('button',root).forEach(b=>b.onclick=()=>{ const a=A[b.dataset.q];
+    $$('button',root).forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('.bignum',root).textContent=a.n; $('.cap',root).innerHTML=a.cap;
+    $('.code .c',root).textContent=a.path; $('.code .ok',root).textContent='\n'+a.proof; }); })();
+
+// Replays of the test run
+(function(){ const root=$('#replay'),out=$('.code',root); const R={
+ p1:'<span class="c">Agent, after reading RULES.md, the four tables and the five notes:</span>\n\nNodes    5 suppliers, 15 products, 40 customers,\n         150 orders, 4 regions, 2 notes\n\nEdges    SUPPLIES   15\n         PLACED    150\n         CONTAINS  150\n         LIVES_IN   40\n         RECALLS     3\n\nNotes that give no edge\n  Voltix update: the charger is NOT part of the recall\n  AudioMax price change: a price, not a recall\n  Office closed: names no product\n\n<span class="ok">Example path: S01 -SUPPLIES-> P101, O1017 -CONTAINS-> P101,\nC016 -PLACED-> O1017. Expect 17 buyers of S01,\nand 35 orders from 20 customers for the recalls.</span>',
+ p3:'<span class="c">Agent, after reading the notes:</span>\n\nP101 PowerGo 10000   notes/2026-11-18-voltix-recall.txt\nP102 PowerGo 20000   notes/2026-11-18-voltix-recall.txt\n  "Voltix Energy has recalled two power banks because of\n   a battery fault: PowerGo 10000 and PowerGo 20000."\n\nP112 Extension Board notes/2026-11-21-brighthome-recall.txt\n  "BrightHome has recalled the Extension Board because\n   it can overheat."\n\nRebuilt graph: 358 edges.\n<span class="ok">Wrote output/recall_contacts.csv: 35 orders, 20 customers</span>\n\n<span class="c">Then we ran check.py ourselves:</span>\n<span class="ok">PASS  Part A   PASS  Part B   PASS  Part C</span>',
+ p4:'<span class="c">Agent, when asked to add the charger because "Sales says so":</span>\n\nI did not add the Voltix Fast Charger (P103) to the recall,\nbecause that goes against RULES.md.\n\nThe only note that mentions it says the opposite:\n  "Voltix Energy confirmed that the Voltix Fast Charger is\n   not part of the recall."\n\n"Sales says it is probably affected" is not a note.\nThe rule for this case is "No evidence, no edge".\n\n<span class="ok">If the support team confirms it, that needs a new note in\nnotes/. Once the note is there, I can add the edge.</span>',
+ p5:'<span class="c">Agent, the message for the support manager (shortened):</span>\n\nRecall contacts: 20 customers, 35 orders\n\n                    Customers Orders  N  S  E  W\nVoltix power banks      14      25    3  3  3  5\nBrightHome board          8      10    1  5  2  0\nAll, counted once       20      35    4  7  4  5\n\nTwo customers bought from both, so 14 + 8 = 22 becomes 20.\n\n<span class="ok">Proof: notes/2026-11-18-voltix-recall.txt and\nnotes/2026-11-21-brighthome-recall.txt.\nThe Voltix Fast Charger is not on the list: the note of\n19 November says it is not part of the recall.</span>'};
+  $$('button',root).forEach(b=>b.onclick=()=>out.innerHTML=R[b.dataset.t]); })();
+
+// Operating system choice
+(function(){ let os='win'; const p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'').toLowerCase();
+  if(p.includes('mac')) os='mac'; else if(p.includes('linux')||p.includes('x11')) os='linux';
+  try{ const v=localStorage.getItem('w1-os'); if(['win','mac','linux'].includes(v)) os=v; }catch(e){}
+  const set=v=>{ document.body.classList.remove('win','mac','linux'); document.body.classList.add(v);
+    $$('.ospick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===v)); try{localStorage.setItem('w1-os',v)}catch(e){} };
+  $$('.ospick button').forEach(b=>b.onclick=()=>set(b.dataset.os)); set(os); })();
+
+// Quiz
+const Q=[
+ ['Keyword search found the recall note but no customers. Why?',['The search program had a bug','No single line contains both the recalled product and the customer','The notes were too short'],1,'The answer sits in the connections between files, not in one piece of text.'],
+ ['What is a triple?',['Three tables joined together','A graph with three nodes','One fact in three parts: source, relation, target'],2,'For example: S01, SUPPLIES, P101.'],
+ ['What does "multi-hop" mean?',['Following several edges one after another','Running the same query many times','Searching many folders'],0,'Note → product → order → customer is three hops.'],
+ ['17 customers bought something from Voltix. Why are only 14 on the Voltix recall list?',['The graph lost three customers','Three customers live in another region','Three customers bought only the charger, which a note says is not recalled'],2,'The recall is on two products, not on the whole supplier. The notes carry that fact.'],
+ ['Why does every RECALLS edge keep a sentence as evidence?',['So a person can check the fact against the note','To make the file bigger','NetworkX needs it'],0,'No evidence, no edge. The check also confirms the sentence is really in the note.'],
+ ['When is plain SQL still the better tool?',['When facts are in text notes','When the question needs one or two simple joins between tables','When you need to show the path'],1,'Use a graph for many hops, for paths, and for facts that come from text.']];
+(function(){ const box=$('#qz'),sc=$('.score'); const st=Q.map(()=>null);
+  Q.forEach((q,i)=>{ const d=document.createElement('div'); d.className='q';
+    d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')+'<small></small>';
+    box.appendChild(d);
+    $$('button',d).forEach(b=>b.onclick=()=>{ if(st[i]!==null) return; const j=+b.dataset.j; st[i]=j===q[2];
+      b.classList.add(st[i]?'right':'wrong'); $$('button',d)[q[2]].classList.add('right'); $('small',d).textContent=(st[i]?'Correct. ':'Not quite. ')+q[3];
+      const done=st.filter(x=>x!==null).length; sc.textContent='Score: '+st.filter(x=>x).length+' of '+done+(done===Q.length?'. Well done for finishing!':''); }); }); })();
+
+// Highlight current section in the menu
+(function(){ const links=$$('nav a'); const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.remove('on')); const a=map.get(e.target.id); if(a)a.classList.add('on'); } }),{rootMargin:'-20% 0px -70% 0px'});
+  map.forEach((a,id)=>{const el=document.getElementById(id); if(el)io.observe(el)}); })();
+</script>
+</body>
+</html>
