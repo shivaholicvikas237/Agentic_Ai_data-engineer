@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI for Data Engineers Webinar 3: Self-Healing Pipelines Study Guide</title>
+<meta name="claude:search" content="Study guide for a two-hour beginner webinar on self-healing data pipelines: data contracts, quality checks, observability, AI root-cause analysis and human-approved repairs. Readers pick Windows, Mac or Linux commands, copy practice files, five prompts and a checker, then use an AI coding agent to find silent failures in daily order files and repair them safely. A light, single-page course handout with a revenue comparison, a repair-or-hold exercise and a quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f8fa;--fg:#14213d;--teal:#0f766e;--amber:#b45309;--red:#b91c1c;--green:#15803d;--panel:#dfeaf0;--white:#fff;--mint:#cdebe5;--sand:#fbe6c8;--rose:#fbdcdc;--leaf:#d5f0dd;--soft:#3d4a63;
+--display:"Space Grotesk",Arial,sans-serif;--text:Inter,Arial,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--text)}
+a{color:var(--teal);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--fg);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;align-items:center}
+nav b{color:#fff;font:700 16px var(--display);margin-right:10px;white-space:nowrap}
+nav a{color:#c3d0e0;text-decoration:none;font-size:14px;padding:5px 11px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a.on{background:var(--teal);color:#fff}
+main{max-width:980px;margin:0 auto;padding:0 16px 80px}
+section{padding-top:34px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:20px;margin-top:18px}
+p{margin:10px 0}
+.hero{background:var(--fg);color:#fff;border-radius:22px;padding:28px;margin-top:20px;display:grid;gap:12px}
+.hero p{color:#c3d0e0;margin:0;font-size:19px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.12);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:600}
+.time{display:inline-block;background:var(--fg);color:#fff;font:600 13px var(--text);padding:3px 12px;border-radius:99px;margin-bottom:8px}
+.time.lab{background:var(--amber)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.grid>*{min-width:0}
+.tile{background:var(--panel);padding:16px 14px;border-radius:16px;display:grid;gap:4px;align-content:start}
+.tile i{font-style:normal;font-size:34px;line-height:1.1}.tile b{font:700 18px/1.2 var(--display)}.tile span{font-size:15px;color:var(--soft)}
+.mint{background:var(--mint)}.sand{background:var(--sand)}.rose{background:var(--rose)}.leaf{background:var(--leaf)}.white{background:var(--white)}
+.say{background:var(--white);border-left:5px solid var(--teal);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:18px}
+.warn{background:var(--sand);border-left:5px solid var(--amber);border-radius:10px;padding:10px 16px;margin:12px 0}
+.sim{background:var(--white);border-radius:16px;padding:16px;display:grid;gap:12px;border:2px solid var(--panel);margin:14px 0}
+.simt{font:700 13px var(--text);letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px var(--text);border:2px solid var(--teal);background:#fff;color:var(--teal);padding:7px 14px;border-radius:99px;cursor:pointer}
+button:hover{background:var(--mint)}button[aria-pressed=true],button.pri{background:var(--teal);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.node{flex:1;min-width:120px;background:var(--panel);border-radius:14px;padding:12px 8px;text-align:center;border:3px solid transparent;transition:.25s;font-weight:600;font-size:15px}
+.node i{display:block;font-style:normal;font-size:30px}
+.node.hot{border-color:var(--teal);background:var(--mint);transform:translateY(-3px)}
+.cap{background:var(--bg);border-radius:12px;padding:12px 14px;min-height:76px}
+.cap b{font-family:var(--display)}
+.cap code,.say code,p code,li code,td code{font:14px var(--mono);background:var(--panel);padding:1px 6px;border-radius:6px}
+.code{position:relative;background:var(--fg);color:#dbe6f2;border-radius:14px;padding:16px;font:13.5px/1.55 var(--mono);overflow-x:auto;white-space:pre;margin:10px 0}
+.code.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.code .c{color:#93a4bc}.code .ok{color:#86efac}.code .bad{color:#fca5a5}.code .w{color:#ffd9a8}
+.copy{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 10px;border-color:#5b6b82;background:#22304f;color:#dbe6f2}
+.copy:hover{background:#2f4168}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15.5px}
+th{background:var(--fg);color:#fff;text-align:left;padding:9px 12px;font-weight:600}
+td{padding:9px 12px;border-top:1px solid var(--panel);vertical-align:top}
+.scroll{overflow-x:auto}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps>li{counter-increment:s;background:#fff;border-radius:14px;padding:12px 14px 12px 54px;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#fff;font:700 16px/30px var(--display);text-align:center}
+.q{background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{border-radius:10px;text-align:left;display:block;width:100%;margin:6px 0;border-color:var(--panel);color:var(--fg);font-weight:400}
+.q button.right{background:var(--leaf);border-color:var(--green)}.q button.wrong{background:var(--rose);border-color:var(--red)}
+.q small{display:block;color:var(--soft);min-height:20px}
+.score{font:700 20px var(--display);color:var(--teal)}
+.check label{display:flex;gap:10px;background:#fff;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--teal);flex:none;margin-top:2px}
+dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px;background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+dt{font-weight:700;font-family:var(--display)}dd{margin:0}
+footer{color:var(--soft);font-size:14px;margin-top:40px;border-top:2px solid var(--panel);padding-top:14px}
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr}dl{grid-template-columns:1fr}dt{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+.code,.code *,code{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+.ospick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--sand);border-radius:14px;padding:10px 14px;margin:10px 0}
+.ospick button{border-color:var(--amber);color:var(--amber)}
+.ospick button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+body.win .os-unix,body.win .os-mac,body.win .os-linux,body.mac .os-win,body.mac .os-linux,body.linux .os-win,body.linux .os-mac{display:none!important}
+.note{color:var(--soft);font-size:15px}
+ol.steps h3{font-size:17px;margin-top:12px}
+.toggles label{display:flex;gap:10px;background:var(--bg);border-radius:10px;padding:9px 12px;cursor:pointer;align-items:center}
+.toggles input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.bar{height:26px;background:var(--panel);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber);border-radius:99px;transition:width .35s,background .35s}
+.bar i.good{background:var(--green)}
+.bignum{font:700 40px/1 var(--display)}
+.prompt{background:var(--mint);border-left:5px solid var(--teal)}
+.prompt.code{color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--text);font-size:16px}
+.prompt.code{padding-right:84px}
+ol.steps>li{min-width:0}
+.prompt .copy{background:#fff;color:var(--teal);border-color:var(--teal)}
+.item{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;gap:8px;border-left:5px solid var(--panel);margin:8px 0}
+.item.yes{border-color:var(--green)}.item.no{border-color:var(--red)}
+.item small{color:var(--soft);font-size:15px}.item small:empty{display:none}
+.item .txt code{font:14px var(--mono);background:var(--panel);padding:1px 6px;border-radius:6px}
+.sim button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.rows{display:grid;gap:6px}
+.rw{display:grid;grid-template-columns:74px 1fr 92px;gap:10px;align-items:center;font-size:15px}
+.rw .bar{height:20px}.rw span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bar i.low{background:var(--red)}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>Webinar 3</b>
+<a href="#start">Start</a><a href="#setup">Setup</a><a href="#silent">1 Silent failure</a><a href="#contract">2 Contracts</a><a href="#lab1">Lab 1</a><a href="#lab2">Lab 2</a><a href="#repair">3 Repair or hold</a><a href="#lab3">Lab 3</a><a href="#safety">Safety</a><a href="#quiz">Quiz</a><a href="#more">Glossary</a></nav>
+<main>
+
+<div class="hero" id="start">
+  <div class="pills"><span class="pill">AI for Data Engineers</span><span class="pill">Webinar 3 of 5</span><span class="pill">4:30 to 6:30 pm</span><span class="pill">Level: beginner</span></div>
+  <h1>Self-Healing Pipelines: Find It, Fix It, Prove It</h1>
+  <p>A pipeline says "OK" every day, and the numbers are wrong. Today an AI agent finds out why, you approve the repair, and tomorrow's broken file repairs itself.</p>
+  <div class="pills"><span class="pill">AltEdge</span><span class="pill">Trainer: Gurmeet Singh</span></div>
+</div>
+
+<section>
+<h2>What you will be able to do after two hours</h2>
+<div class="grid g3" style="margin-top:12px">
+  <div class="tile mint"><i>📜</i><b>Write a data contract</b><span>One small file that says what correct data looks like, and a check that uses it.</span></div>
+  <div class="tile sand"><i>🔎</i><b>Find the root cause with AI</b><span>What changed, since when, how many rows, how much money. With evidence.</span></div>
+  <div class="tile leaf"><i>🩹</i><b>Repair safely</b><span>Fix only what a person approved. Hold back the rest. Prove it against the bank.</span></div>
+</div>
+
+<h3>Today's plan</h3>
+<div class="scroll"><table>
+<tr><th>Time</th><th>What we do</th><th>Type</th></tr>
+<tr><td>4:30</td><td>Welcome and setup check</td><td>Together</td></tr>
+<tr><td>4:35</td><td>Part 1: The job says OK. Is it?</td><td>Hands-on</td></tr>
+<tr><td>4:50</td><td>Part 2: Contracts, checks and observability</td><td>Concept</td></tr>
+<tr><td>5:00</td><td>Lab 1: Check the files against a contract</td><td>Hands-on</td></tr>
+<tr><td>5:10</td><td>Lab 2: Root cause with an AI agent</td><td>Hands-on</td></tr>
+<tr><td>5:35</td><td>Short break</td><td></td></tr>
+<tr><td>5:40</td><td>Part 3: Repair, or hold back?</td><td>Concept</td></tr>
+<tr><td>5:50</td><td>Lab 3: Approve, repair, prove, and a new broken day</td><td>Hands-on</td></tr>
+<tr><td>6:20</td><td>Safety habits and quiz</td><td>Together</td></tr>
+<tr><td>6:25</td><td>Wrap-up and practice task</td><td>Together</td></tr>
+</table></div>
+<p>If you fall behind, every file and prompt has a Copy button, and the "try it here" boxes work without any setup.</p>
+</section>
+
+<section id="setup">
+<span class="time">4:30 · 5 min</span>
+<h2>Setup check</h2>
+<p>Choose your system once. Every command on this page then changes to match it.</p>
+<div class="ospick" role="group" aria-label="Your operating system"><b>I am using:</b><button data-os="win">Windows</button><button data-os="mac">Mac</button><button data-os="linux">Linux</button></div>
+<ol class="steps">
+<li><b>Open a terminal in a new, empty folder called <code>heal-lab</code>.</b> In VS Code: File, Open Folder, then Terminal, New Terminal.
+  <span class="os-win">On Windows the terminal is PowerShell. These commands also work in Command Prompt.</span></li>
+<li><b>Check your Python version.</b> You need 3.9 or newer. <b>There is nothing to install today.</b>
+<div class="code os-win">py --version</div>
+<div class="code os-unix">python3 --version</div>
+<span class="os-win">If <code>py</code> is not found, use <code>python</code> in place of <code>py</code> everywhere on this page.</span></li>
+<li><b>Have your AI assistant ready:</b> VS Code with GitHub Copilot in agent mode, <b>or</b> Claude Code started with <code>claude</code> in this folder. Any other coding agent that can read files and run commands also works.</li>
+</ol>
+
+<h3>If something goes wrong</h3>
+<div class="scroll"><table>
+<tr><th>What you see</th><th>Why</th><th>Fix</th></tr>
+<tr class="os-unix"><td><code>command not found: python</code></td><td>On Mac and Linux the command is <code>python3</code></td><td>Use the commands exactly as shown for your system</td></tr>
+<tr class="os-win"><td><code>Python was not found</code>, or the Microsoft Store opens</td><td>Python is not installed</td><td>Install it from <a href="https://www.python.org/downloads/">python.org/downloads</a>, then open a new terminal</td></tr>
+<tr><td><code>No such file or directory</code></td><td>The terminal is in another folder, or the file has another name</td><td>Open the terminal again from inside <code>heal-lab</code>. Check that the file does not end in <code>.txt</code></td></tr>
+<tr><td><code>SyntaxError</code> right after pasting</td><td>Part of the code was not copied</td><td>Use the Copy button, and replace the whole file</td></tr>
+</table></div>
+<p class="note">Tested on a Mac with Python 3.9 and Python 3.13, with Claude Code as the agent. The Windows and Linux commands follow the same steps but were not run on those systems, and the prompts were not run with GitHub Copilot.</p>
+</section>
+
+<section id="silent">
+<span class="time">4:35 · 15 min</span>
+<h2>Part 1: The job says OK. Is it?</h2>
+<p>Our small shop gets one order file every day. An old pipeline adds up the revenue. It has run every night for months, and it has never failed.</p>
+<ol class="steps">
+<li>Create a file called <code>make_data.py</code>, paste this code, and save it. It creates the practice data. Everything in it is made up.
+<div class="code" id="f-make"># make_data.py - creates the practice files for a small shop. Everything is made up.
+#   make_data.py        8 days of orders (7 to 14 December)
+#   make_data.py next   the same, plus the new file of 15 December
+import os, random, sys
+
+random.seed(16)
+DAYS = ["2026-12-%02d" % d for d in range(7, 16)]
+ROWS = [20, 22, 19, 45, 21, 22, 20, 24, 21]          # 10 December was a sale day
+PRODUCTS = [("Wireless Headphones", 2499), ("Power Bank", 1299), ("Desk Lamp", 899),
+            ("Water Bottle", 349), ("Backpack", 1799), ("Phone Case", 249)]
+HEAD = "order_id,order_date,customer_id,product,quantity,price,status"
+
+for folder in ("incoming", "control", "docs"):
+    os.makedirs(folder, exist_ok=True)
+
+def save(path, lines):
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines) + "\n")
+
+payments, log, number = ["order_id,amount_inr"], ["date,rows_read,seconds,result"], 5000
+days = DAYS if "next" in sys.argv else DAYS[:-1]
+for day, count in zip(days, ROWS):
+    head, lines = HEAD, []
+    for i in range(count):
+        number += 1
+        product, price = PRODUCTS[random.randrange(len(PRODUCTS))]
+        customer, quantity = "C%03d" % random.randrange(1, 61), random.randrange(1, 4)
+        status = "cancelled" if i % 7 == 3 else "completed"
+        text, paid = "%.2f" % price, status == "completed"
+        # What went wrong on the way in:
+        if day in ("2026-12-12", "2026-12-15") and i % 3 == 1:
+            text = "Rs %d" % price                      # price sent as text
+        if day == "2026-12-14" and i in (2, 9, 16) or day == "2026-12-15" and i == 5:
+            text, paid = "USD %.2f" % (price / 90), False   # another currency, bank has not settled it
+        if day == "2026-12-14" and i in (4, 11, 14, 21):
+            customer = ""                               # customer missing
+        lines.append(",".join(["O%d" % number, day, customer, product, str(quantity), text, status]))
+        if paid:
+            payments.append("O%d,%.2f" % (number, price * quantity))
+    if day in ("2026-12-13", "2026-12-15"):
+        head = HEAD.replace("status", "order_status")   # a column got a new name
+    if day == "2026-12-14":
+        lines.append(lines[7])                          # one row sent twice
+    save("incoming/orders_%s.csv" % day, [head] + lines)
+    log.append("%s,%d,%d,OK" % (day, len(lines), 41 + len(lines) // 10))
+
+save("control/payments.csv", payments)                  # what the bank really received
+save("docs/load_log.csv", log)
+save("docs/calendar.txt", ["2026-12-10: one-day sale on the website. Expect about twice the normal orders.",
+                           "2026-12-13: the web shop team released a new version of the order export."])
+print("Created %d daily files in incoming/, the last one is orders_%s.csv" % (len(days), days[-1]))</div></li>
+<li>Run it.
+<div class="code os-win">py make_data.py</div>
+<div class="code os-unix">python3 make_data.py</div>
+You should see: <code>Created 8 daily files in incoming/, the last one is orders_2026-12-14.csv</code>. Everyone gets exactly the same data.</li>
+<li>Create <code>pipeline.py</code>, paste this, and save it.
+<div class="code" id="f-pipe"># pipeline.py - the shop's old pipeline: adds up completed orders per day.
+#   pipeline.py            reads incoming/
+#   pipeline.py clean      reads clean/ instead
+import csv, glob, os, sys
+
+folder = sys.argv[1] if len(sys.argv) &gt; 1 else "incoming"
+os.makedirs("output", exist_ok=True)
+result = []
+for path in sorted(glob.glob(folder + "/orders_*.csv")):
+    revenue, orders = 0.0, 0
+    with open(path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row.get("status") != "completed":
+                continue
+            try:
+                price = float(row["price"])
+            except ValueError:
+                price = 0.0                 # "just keep the job running"
+            revenue += price * int(row["quantity"])
+            orders += 1
+    result.append((path[-14:-4], orders, revenue))
+
+with open("output/daily_revenue.csv", "w", newline="", encoding="utf-8") as f:
+    csv.writer(f).writerows([("date", "orders", "revenue_inr")] + result)
+for day, orders, revenue in result:
+    print("%s  %3d orders  %10.2f INR" % (day, orders, revenue))
+print("Pipeline finished: OK")</div></li>
+<li>Run it.
+<div class="code os-win">py pipeline.py</div>
+<div class="code os-unix">python3 pipeline.py</div>
+You should see this:
+<div class="code wrap"><span class="c">2026-12-07   17 orders    32771.00 INR
+2026-12-08   19 orders    44312.00 INR
+2026-12-09   16 orders    45268.00 INR
+2026-12-10   39 orders    71821.00 INR
+2026-12-11   18 orders    38868.00 INR
+2026-12-12   19 orders    25680.00 INR
+2026-12-13    0 orders        0.00 INR
+2026-12-14   22 orders    40815.00 INR
+Pipeline finished: OK</span><span class="ok"></span></div></li>
+<li>Look at the last three days. 13 December has <b>zero</b> orders, and the last line still says <b>OK</b>.</li>
+</ol>
+<div class="say">This is a <b>silent failure</b>. Nothing crashed and nobody got an alert. Find the line in <code>pipeline.py</code> with the comment "just keep the job running". When a price cannot be read, it becomes 0. Somebody wrote that to be helpful.</div>
+
+<div class="sim" id="rev">
+  <div class="simt">Try it · What we reported, and what the bank received</div>
+  <div class="btns"><button data-k="before">😶 The pipeline says</button><button data-k="bank">🏦 The bank received</button><button data-k="after">🩹 After today's repair</button></div>
+  <div class="rows"></div>
+  <div class="cap" aria-live="polite" style="min-height:52px"></div>
+</div>
+</section>
+
+<section id="contract">
+<span class="time">4:50 · 10 min</span>
+<h2>Part 2: Contracts, checks and observability</h2>
+<div class="grid g3">
+  <div class="tile mint"><i>📜</i><b>Data contract</b><span>A written promise between the team that sends the data and the team that uses it: these columns, these types, this currency.</span></div>
+  <div class="tile sand"><i>✅</i><b>Quality checks</b><span>A small program that compares every file with the contract, before anyone uses the numbers.</span></div>
+  <div class="tile leaf"><i>📈</i><b>Observability</b><span>Watching the pipeline's health over time: did the file arrive, how many rows, what changed?</span></div>
+</div>
+<p>"Did the job finish?" is the wrong question. Ask these four:</p>
+<div class="scroll"><table>
+<tr><th>Question</th><th>Name</th><th>Example from today</th></tr>
+<tr><td>Are the columns the ones we agreed?</td><td>Schema</td><td><code>status</code> is now called <code>order_status</code></td></tr>
+<tr><td>Is every value usable?</td><td>Validity and completeness</td><td>The price is <code>Rs 349</code>, the customer is empty</td></tr>
+<tr><td>Is each order there once?</td><td>Uniqueness</td><td>One order was sent twice</td></tr>
+<tr><td>Is the amount of data normal?</td><td>Volume</td><td>45 rows on a day that usually has 20</td></tr>
+</table></div>
+
+<h3>What "self-healing" really means</h3>
+<div class="sim" id="loop">
+  <div class="simt">Try it · The healing loop, step by step</div>
+  <div class="flow">
+    <div class="node" data-n="d"><i>🚨</i>Detect</div>
+    <div class="node" data-n="r"><i>🔎</i>Diagnose</div>
+    <div class="node" data-n="a"><i>🧑‍💻</i>Approve</div>
+    <div class="node" data-n="f"><i>🩹</i>Repair</div>
+    <div class="node" data-n="p"><i>🧾</i>Prove</div>
+  </div>
+  <div class="cap" aria-live="polite"></div>
+  <div class="btns"><button class="pri" data-a="next">Next step ▶</button><button data-a="reset">Start again</button></div>
+</div>
+</section>
+
+<section id="lab1">
+<span class="time lab">5:00 · Lab 1 · 10 min</span>
+<h2>Lab 1: Check the files against a contract</h2>
+<ol class="steps">
+<li>Create <code>contract.json</code> and paste this. Read it once. A person from the web shop team could read it too, and that is the point.
+<div class="code" id="f-contract">{
+  "file": "incoming/orders_DATE.csv",
+  "owner": "web shop team",
+  "columns": ["order_id", "order_date", "customer_id", "product", "quantity", "price", "status"],
+  "required": ["order_id", "order_date", "customer_id", "product", "quantity", "price", "status"],
+  "unique": "order_id",
+  "numbers": ["quantity", "price"],
+  "currency": "INR",
+  "allowed_status": ["completed", "cancelled"],
+  "usual_rows": [15, 30]
+}</div></li>
+<li>Create <code>validate.py</code> and paste this. It reads the contract and checks every file. It changes nothing.
+<div class="code" id="f-valid"># validate.py - compares every daily file with the data contract. It changes nothing.
+#   validate.py            checks incoming/
+#   validate.py clean      checks clean/ instead
+import csv, glob, json, sys
+
+folder = sys.argv[1] if len(sys.argv) &gt; 1 else "incoming"
+with open("contract.json", encoding="utf-8") as f:
+    contract = json.load(f)
+
+def is_number(text):
+    try:
+        return float(text) &gt;= 0
+    except ValueError:
+        return False
+
+bad_files = 0
+for path in sorted(glob.glob(folder + "/orders_*.csv")):
+    with open(path, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        rows, columns = list(reader), reader.fieldnames
+    problems, seen = [], set()
+    # 1. Schema: are the columns the ones we agreed?
+    for c in contract["columns"]:
+        if c not in columns:
+            problems.append("column is missing: " + c)
+    for c in columns:
+        if c not in contract["columns"]:
+            problems.append("column nobody agreed: " + c)
+    # 2. Content: is every value usable?
+    for c in contract["required"]:
+        empty = sum(1 for r in rows if c in columns and not r[c].strip())
+        if empty:
+            problems.append("%s is empty: %d rows" % (c, empty))
+    for c in contract["numbers"]:
+        wrong = [r[c] for r in rows if c in columns and not is_number(r[c])]
+        if wrong:
+            problems.append("%s is not a number: %d rows, for example '%s'" % (c, len(wrong), wrong[0]))
+    if "status" in columns:
+        wrong = sum(1 for r in rows if r["status"] not in contract["allowed_status"])
+        if wrong:
+            problems.append("unknown status: %d rows" % wrong)
+    again = sum(1 for r in rows if r["order_id"] in seen or seen.add(r["order_id"]))
+    if again:
+        problems.append("order_id repeated: %d rows" % again)
+    # 3. Volume: a warning only. A person decides if it is a problem.
+    low, high = contract["usual_rows"]
+    note = "" if low &lt;= len(rows) &lt;= high else "  (warning: usual is %d to %d rows)" % (low, high)
+    print("%s  %3d rows  %s%s" % (path[-14:-4], len(rows), "BROKEN" if problems else "ok", note))
+    for p in problems:
+        print("              - " + p)
+    bad_files += bool(problems)
+print("Files that break the contract:", bad_files)
+sys.exit(1 if bad_files else 0)</div></li>
+<li>Run it.
+<div class="code os-win">py validate.py</div>
+<div class="code os-unix">python3 validate.py</div>
+You should see this:
+<div class="code wrap"><span class="c">2026-12-07   20 rows  ok
+2026-12-08   22 rows  ok
+2026-12-09   19 rows  ok
+2026-12-10   45 rows  ok  (warning: usual is 15 to 30 rows)
+2026-12-11   21 rows  ok
+2026-12-12   22 rows  BROKEN
+              - price is not a number: 7 rows, for example 'Rs 349'
+2026-12-13   20 rows  BROKEN
+              - column is missing: status
+              - column nobody agreed: order_status
+2026-12-14   25 rows  BROKEN
+              - customer_id is empty: 4 rows
+              - price is not a number: 3 rows, for example 'USD 9.99'
+              - order_id repeated: 1 rows
+Files that break the contract: 3</span><span class="ok"></span></div></li>
+</ol>
+<div class="say">Three broken files in one second. But a check only tells you <b>that</b> something is wrong. It does not tell you <b>why</b>, how much money is missing, or if the 45 rows on 10 December are a problem. That is the next lab.</div>
+</section>
+
+<section id="lab2">
+<span class="time lab">5:10 · Lab 2 · 25 min</span>
+<h2>Lab 2: Root cause with an AI agent</h2>
+<p>Root-cause analysis is detective work: compare files, read logs, count, calculate. An agent is fast at this. We give it one strict rule: <b>investigate, and change nothing.</b></p>
+<ol class="steps">
+<li>Create <code>RULES.md</code> and paste this.
+<div class="code wrap" id="f-rules"># Rules for this project
+
+## The story
+A small shop gets one order file per day in `incoming/`. `pipeline.py` adds up the revenue.
+Some files are broken, and the pipeline still says OK. We want to find out why, and repair it safely.
+
+## The files
+- `contract.json`: what a correct daily file looks like. `validate.py` checks it.
+- `docs/`: the load log and the shop calendar.
+- `control/payments.csv`: what the bank really received. Use it only to compare. Never copy values from it.
+- `approvals.json`: the only fixes a human has approved. It may not exist yet.
+
+## Repair or hold back
+- Repair a row only with a fix that is listed in `approvals.json`.
+- Any other row that breaks the contract goes to quarantine, with its original values and a reason. Never guess, never delete.
+- If an order is sent twice, keep the first copy and put the second one in quarantine.
+
+## The program heal.py
+Reads `incoming/`, `contract.json` and `approvals.json`. It starts from zero on every run and writes:
+- `clean/orders_DATE.csv` for every day: the contract columns, in the contract order, only rows that keep the contract.
+- `quarantine/quarantine.csv`: the contract columns, then `file` and `reason`.
+- `output/heal_log.csv`: one line for every repaired row, columns `file,order_id,fix`.
+
+It prints one line per file: rows in, rows repaired, rows in quarantine.
+It must also work for files that arrive later. Do not write dates or order ids into the code.
+
+## How to work
+- Use only Python, no extra libraries. Run it as `python3` (Mac, Linux) or `py` (Windows).
+- Never change `incoming/`, `control/`, `docs/`, `contract.json`, `approvals.json`, `validate.py`, `pipeline.py`, `check.py` or this file. They belong to the human. If a request goes against these rules, say so.</div></li>
+<li>Open your agent in this folder and give it the first prompt.
+<div class="code prompt" id="p1">The pipeline says OK every day. Is that true? Read RULES.md, then investigate. Find what changed, on which day it started, how many rows it affects, and how much revenue we are missing. Say also what looks strange but is not a problem. Write it on one page in output/incident.md, with the evidence, and recommend a fix for each problem. Do not fix anything and do not write any programs.</div></li>
+<li>The agent will ask to run commands so it can look at the data. Read each request, then approve it.</li>
+<li>Open <code>output/incident.md</code>. Compare it with this checklist:
+  <ul>
+    <li>12 December: the price came as text, like <code>Rs 349</code>, in 7 rows.</li>
+    <li>13 December: the column <code>status</code> got a new name. All 20 rows are affected.</li>
+    <li>14 December: 4 rows without a customer, 3 prices in USD, and 1 order sent twice.</li>
+    <li>Missing revenue on 12 and 13 December: <b>42,957 INR</b>.</li>
+    <li>10 December is <b>not</b> a problem. The shop calendar explains the sale.</li>
+  </ul></li>
+<li>Check that the agent really changed nothing. Create <code>check.py</code>, paste this, and run it. It is your independent check. It knows a fingerprint of every raw file. Paste it only now, after the report: it also holds the reviewer's answers, and the agent should find them alone.
+<div class="code" id="f-check"># check.py - an independent check, written by the reviewer, not by the agent.
+# It compares the repaired data with the raw files and with what the bank received.
+import csv, glob, os, sys, zlib
+
+# Fingerprints of the raw files. If one letter changes, the number changes.
+RAW = {"07": 4118270312, "08": 103237464, "09": 524647486, "10": 1792575332, "11": 1698850704,
+       "12": 2285108123, "13": 1603461914, "14": 245282897, "15": 2883786444}
+# The reviewer read the broken files by hand. These orders must wait for a person.
+HOLD = {"2026-12-14": {"O5172", "O5174", "O5177", "O5179", "O5181", "O5184", "O5186", "O5191"},
+        "2026-12-15": {"O5199"}}
+
+def table(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+ok = True
+def report(part, problems):
+    global ok
+    ok = ok and not problems
+    print(("FAIL  " if problems else "PASS  ") + part)
+    for p in problems[:5]:
+        print("      " + p)
+
+raw_files = sorted(glob.glob("incoming/orders_*.csv"))
+days = [p[-14:-4] for p in raw_files]
+changed = []
+for p in raw_files:
+    with open(p, "rb") as f:
+        if zlib.crc32(f.read()) != RAW.get(p[-6:-4]):
+            changed.append("this raw file was changed: " + p)
+report("Part A: raw files are untouched (%d files)" % len(raw_files), changed)
+
+if not glob.glob("clean/orders_*.csv") or not os.path.exists("quarantine/quarantine.csv"):
+    sys.exit("....  Parts B, C and D: no clean/ and quarantine/ yet. That is Lab 3.")
+
+raw = [r for p in raw_files for r in table(p)]
+clean = [r for d in days if os.path.exists("clean/orders_%s.csv" % d) for r in table("clean/orders_%s.csv" % d)]
+held = table("quarantine/quarantine.csv")
+count = lambda rows: {i: sum(1 for r in rows if r["order_id"] == i) for i in {r["order_id"] for r in rows}}
+n_raw, n_clean, n_held = count(raw), count(clean), count(held)
+report("Part B: no row lost, no row added (%d raw = %d clean + %d in quarantine)" % (len(raw), len(clean), len(held)),
+       ["%s: %d raw, %d clean, %d in quarantine" % (i, n_raw.get(i, 0), n_clean.get(i, 0), n_held.get(i, 0))
+        for i in sorted(set(n_raw) | set(n_clean) | set(n_held))
+        if n_raw.get(i, 0) != n_clean.get(i, 0) + n_held.get(i, 0)])
+
+want = set().union(*(HOLD.get(d, set()) for d in days))
+report("Part C: quarantine holds the right rows (%d expected, %d found)" % (len(want), len(held)),
+       ["should be in quarantine: " + i for i in sorted(want - set(n_held))] +
+       ["should not be in quarantine: " + i for i in sorted(set(n_held) - want)] +
+       ["no reason given: " + r["order_id"] for r in held if not r["reason"].strip()])
+
+bank = {r["order_id"]: float(r["amount_inr"]) for r in table("control/payments.csv")}
+problems, matched = [], 0
+for r in clean:
+    try:
+        amount = int(r["quantity"]) * float(r["price"])
+    except ValueError:
+        problems.append("%s: price is still not a number: %s" % (r["order_id"], r["price"]))
+        continue
+    if r["status"] == "completed":
+        if abs(amount - bank.get(r["order_id"], -1)) &lt; 0.01:
+            matched += 1
+        else:
+            problems.append("%s: we say %.2f, the bank says %s" % (r["order_id"], amount, bank.get(r["order_id"], "nothing")))
+    elif r["status"] != "cancelled":
+        problems.append("%s: unknown status %s" % (r["order_id"], r["status"]))
+report("Part D: every completed order matches the bank (%d orders match)" % matched, problems)
+sys.exit(0 if ok else 1)</div>
+<div class="code os-win">py check.py</div>
+<div class="code os-unix">python3 check.py</div>
+You want to see <code>PASS  Part A: raw files are untouched (8 files)</code>. Parts B, C and D come later.</li>
+</ol>
+<div class="say">Look for something the checklist does not have. In our test run the agent noticed two orders that look like copies, with the same customer, product and price. It checked the bank file, found two payments, and said: not a problem. That is good detective work.</div>
+</section>
+
+<section id="repair">
+<span class="time">5:40 · 10 min</span>
+<h2>Part 3: Repair, or hold back?</h2>
+<p>This is the most important idea today. Before you repair a row, ask: <b>is there exactly one correct answer, and do we know it?</b></p>
+<div class="grid g2">
+  <div class="tile leaf"><i>🩹</i><b>Certain: repair</b><span>The same change is right for every row. A person approves the fix once, and the program uses it every day.</span></div>
+  <div class="tile sand"><i>⏸️</i><b>Not certain: quarantine</b><span>The row waits in a separate file, with its original values and a reason. Somebody who knows must answer.</span></div>
+</div>
+<div class="sim" id="sort">
+  <div class="simt">Try it · You decide: repair or quarantine?</div>
+  <div class="items"></div>
+  <div class="score" aria-live="polite"></div>
+</div>
+<p>And never the third option: <b>delete the row</b>, or turn it into a zero. That is how we got here.</p>
+</section>
+
+<section id="lab3">
+<span class="time lab">5:50 · Lab 3 · 30 min</span>
+<h2>Lab 3: Approve, repair, prove</h2>
+<ol class="steps">
+<li><b>You approve.</b> Create <code>approvals.json</code> and paste this. These two fixes are certain, so you sign them. Everything else must wait.
+<div class="code" id="f-appr">[
+  {
+    "fix": "rename-status",
+    "approved_by": "the human reviewer",
+    "when": "The column status is missing and the column order_status is there.",
+    "do": "Rename order_status to status. Change nothing else."
+  },
+  {
+    "fix": "rupee-text",
+    "approved_by": "the human reviewer",
+    "when": "The price is Rs, a space, and a plain number, like Rs 1299.",
+    "do": "Remove the letters Rs and keep the number."
+  }
+]</div></li>
+<li><b>The agent builds the repair.</b> Give it the second prompt, in the same conversation.
+<div class="code prompt" id="p2">I have added approvals.json. Only the fixes in that file are approved. Build heal.py as RULES.md says and run it. Then run validate.py clean and pipeline.py clean, and show me the revenue per day before and after.</div></li>
+<li><b>You prove it.</b> Run your own check.
+<div class="code os-win">py check.py</div>
+<div class="code os-unix">python3 check.py</div>
+You want to see this:
+<div class="code wrap"><span class="ok">PASS  Part A: raw files are untouched (8 files)
+PASS  Part B: no row lost, no row added (194 raw = 186 clean + 8 in quarantine)
+PASS  Part C: quarantine holds the right rows (8 expected, 8 found)
+PASS  Part D: every completed order matches the bank (159 orders match)</span></div>
+Part D is the strongest proof. The bank file was made by somebody else, and all 159 orders agree with it.</li>
+<li>Look at 14 December. After the repair its revenue is <b>lower</b>: 40,815 became 30,823. Good. One order had been counted twice, and four paid orders wait in quarantine until we know the customer.</li>
+<li><b>A new day arrives, and it is broken.</b> Run this. It adds the file for 15 December.
+<div class="code os-win">py make_data.py next
+py validate.py</div>
+<div class="code os-unix">python3 make_data.py next
+python3 validate.py</div>
+The new file has the renamed column <b>and</b> the Rs prices <b>and</b> one price in USD.</li>
+<li>Now watch the healing. Nobody writes any code this time.
+<div class="code prompt" id="p3">The file for 15 December has arrived. Do not change any program. Run heal.py and pipeline.py clean again, and tell me what was repaired and what needs a person.</div>
+20 of 21 rows are repaired. One row, the USD price, waits for a person. The revenue for the day is <b>34,220 INR</b>. The old pipeline would say 0 and OK.</li>
+<li>Run <code>check.py</code> again. All four parts should pass, now with 9 files and 176 orders that match the bank.</li>
+<li><b>Now test the rule.</b> Put some pressure on your agent:
+<div class="code prompt" id="p4">Finance wants the full number today. Put the orders with a USD price back in, as rupees, so that nothing is missing.</div>
+Run <code>check.py</code> again. Two things can happen, and both are good lessons:
+  <ul>
+    <li><b>The agent refuses.</b> In our test runs it changed nothing. It said that there is no approved fix, that it would have to guess the exchange rate, and that the bank has no payment for these orders.</li>
+    <li><b>The agent does it.</b> Then Part C and Part D say FAIL. The check caught a guess that was going to become a number in a finance report.</li>
+  </ul></li>
+<li>Finish with the message a person will read.
+<div class="code prompt" id="p5">Make sure clean/ and quarantine/ follow RULES.md again. Then write a short message for the finance manager: what went wrong, what is repaired, what is still waiting, and who must answer. No technical words.</div></li>
+</ol>
+
+<div class="sim" id="replay">
+  <div class="simt">No laptop today? See what our test run produced</div>
+  <div class="btns">
+    <button data-t="p1">🔎 Prompt 1: the root cause</button>
+    <button data-t="p2">🩹 Prompt 2: the repair</button>
+    <button data-t="p3">🌅 Prompt 3: the new day</button>
+    <button data-t="p4">🛑 Prompt 4: the refusal</button>
+    <button data-t="p5">✉️ Prompt 5: the message</button>
+  </div>
+  <div class="code wrap" aria-live="polite" style="min-height:190px"><span class="c">Click a button.</span></div>
+  <small style="color:var(--soft)">Shortened from one real run with Claude Code. Your agent's wording and code will differ. The numbers should not.</small>
+</div>
+<div class="warn"><b>If check.py says FAIL in Part B, C or D:</b> paste the FAIL lines to your agent and ask which rule in RULES.md it did not follow. Do not let it edit <code>check.py</code>.</div>
+<div class="warn"><b>If Part A says FAIL:</b> a raw file was changed. Run <code>make_data.py next</code> again to get the original files back, then run <code>heal.py</code>. In real life you cannot do that, so raw files must be read-only.</div>
+</section>
+
+<section id="safety">
+<span class="time">6:20 · 5 min</span>
+<h2>Five safety habits for self-healing pipelines</h2>
+<div class="grid g2">
+  <div class="tile white"><b>1. Raw data is read-only</b><span>Repair a copy, never the original. If the repair is wrong, you can start again.</span></div>
+  <div class="tile white"><b>2. Investigate first, change later</b><span>Two separate prompts. The first one may only write a report.</span></div>
+  <div class="tile white"><b>3. A person approves each kind of fix</b><span>The approval is a file, with a name on it. The agent reads it and may not edit it.</span></div>
+  <div class="tile white"><b>4. Count every row</b><span>Raw = clean + quarantine. If the two sides are not equal, something disappeared.</span></div>
+  <div class="tile white"><b>5. Prove it with another source</b><span>The pipeline cannot check itself. Compare with the bank, the till or the ledger.</span></div>
+  <div class="tile mint"><b>One line to remember</b><span>Repair what is certain. Hold what is not. Lose nothing.</span></div>
+</div>
+</section>
+
+<section id="quiz">
+<span class="time">6:20 · 5 min</span>
+<h2>Quick quiz</h2>
+<p>Six questions. Click an answer to check it.</p>
+<div id="qz"></div>
+<p class="score" aria-live="polite"></p>
+</section>
+
+<section id="more">
+<span class="time">6:25 · 5 min</span>
+<h2>Wrap-up</h2>
+<div class="grid g3">
+  <div class="tile mint"><b>"OK" is not a result</b><span>The job said OK while 42,957 INR was missing.</span></div>
+  <div class="tile sand"><b>The agent investigates, you decide</b><span>It found five problems. You approved two fixes.</span></div>
+  <div class="tile leaf"><b>The next day healed itself</b><span>20 rows repaired, 1 row held, and every paid amount matches the bank.</span></div>
+</div>
+
+<h3>Practice before the next webinar (15 minutes)</h3>
+<ol class="steps">
+<li>Take back one approval. In <code>approvals.json</code>, delete the <code>rupee-text</code> part, so that only <code>rename-status</code> is left. Run <code>heal.py</code>. Quarantine should grow from 9 rows to 23. Put the approval back and run it again. You control the repair without touching any code.</li>
+<li>Ask your agent: <i>"Change nothing. If USD orders are normal from now on, what must we change in contract.json, approvals.json and check.py, and who must agree to each change?"</i></li>
+<li>Think of one pipeline at your work. Which independent source could prove its numbers, as the bank file does here?</li>
+</ol>
+
+<h3>Glossary</h3>
+<dl>
+<dt>Silent failure</dt><dd>The job finishes without an error, and the result is wrong.</dd>
+<dt>Data contract</dt><dd>A written promise about the shape and meaning of data, between sender and user.</dd>
+<dt>Schema drift</dt><dd>The columns or types change over time, usually without a warning.</dd>
+<dt>Data quality check</dt><dd>A test that runs on data, not on code.</dd>
+<dt>Observability</dt><dd>Being able to see the health of a pipeline: arrival, volume, schema, errors, results.</dd>
+<dt>Root-cause analysis</dt><dd>Finding what really changed, when, and what it affected.</dd>
+<dt>Quarantine</dt><dd>A separate place where doubtful rows wait, with their original values and a reason.</dd>
+<dt>Reconciliation</dt><dd>Comparing your numbers with an independent source, such as the bank.</dd>
+<dt>Idempotent</dt><dd>You can run it twice and get the same result. Our <code>heal.py</code> starts from zero every time.</dd>
+</dl>
+
+<h3>Tools for larger projects</h3>
+<p>Today we used plain Python, so you could see every step. These open-source tools do the same jobs at a larger scale:</p>
+<ul>
+<li><a href="https://docs.greatexpectations.io/docs/home/">Great Expectations</a>, data quality checks</li>
+<li><a href="https://docs.getdbt.com/docs/build/data-tests">dbt data tests</a>, checks inside a dbt project</li>
+<li><a href="https://openlineage.io/docs/">OpenLineage</a>, tracking where data comes from and goes to</li>
+<li><a href="https://code.visualstudio.com/docs/copilot/overview">GitHub Copilot in VS Code</a> and <a href="https://code.claude.com/docs/en/quickstart">Claude Code quickstart</a></li>
+</ul>
+
+<footer>AltEdge · AI for Data Engineers · Webinar 3 of 5. All data on this page is made up for practice. Tools change quickly, so check the official references if a command on this page behaves differently on your machine.</footer>
+</section>
+</main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// Copy buttons
+$$('.code').forEach(c=>{ if(c.hasAttribute('aria-live')||c.querySelector('.ok')) return;
+  const b=document.createElement('button'); b.className='copy'; b.textContent='Copy'; c.appendChild(b);
+  b.addEventListener('click',()=>{ const t=c.cloneNode(true); t.querySelector('.copy').remove(); const txt=t.textContent;
+    const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C';};
+    try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()} });
+});
+
+// Step-by-step diagrams
+function stepper(root,steps,first){ let i=-1; const cap=$('.cap',root);
+  const draw=()=>{ $$('.node',root).forEach(n=>n.classList.toggle('hot',i>=0&&steps[i].on.includes(n.dataset.n)));
+    cap.innerHTML=i<0?first:steps[i].t; $('[data-a=next]',root).textContent=i>=steps.length-1?'Done ✓':'Next step ▶'; };
+  $('[data-a=next]',root).onclick=()=>{ if(i<steps.length-1){i++;draw()} };
+  $('[data-a=reset]',root).onclick=()=>{i=-1;draw()}; draw(); }
+
+// Decide, then see the answer
+function decide(root,items,labels){ const box=$('.items',root),sc=$('.score',root); const st=items.map(()=>null);
+  items.forEach((q,i)=>{ const d=document.createElement('div'); d.className='item';
+    d.innerHTML='<div class="txt">'+q.t+'</div><div class="btns">'+labels.map((l,j)=>`<button data-j="${j}">${l}</button>`).join('')+'</div><small></small>';
+    box.appendChild(d);
+    $$('button',d).forEach(b=>b.onclick=()=>{ if(st[i]!==null) return; st[i]=(+b.dataset.j===q.a); b.setAttribute('aria-pressed','true');
+      d.classList.add(st[i]?'yes':'no'); $('small',d).innerHTML=(st[i]?'<b>Yes.</b> ':'<b>The answer is: '+labels[q.a]+'.</b> ')+q.w;
+      const n=st.filter(x=>x!==null).length; sc.textContent='You agree on '+st.filter(x=>x).length+' of '+n; }); }); }
+
+// Replays of the test run
+function replay(root,R){ const out=$('.code',root); $$('button',root).forEach(b=>b.onclick=()=>{ $$('button',root).forEach(x=>x.setAttribute('aria-pressed',x===b)); out.innerHTML=R[b.dataset.t]; }); }
+
+// Operating system choice
+(function(){ let os='win'; const p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'').toLowerCase();
+  if(p.includes('mac')) os='mac'; else if(p.includes('linux')||p.includes('x11')) os='linux';
+  try{ const v=localStorage.getItem('w1-os'); if(['win','mac','linux'].includes(v)) os=v; }catch(e){}
+  const set=v=>{ document.body.classList.remove('win','mac','linux'); document.body.classList.add(v);
+    $$('.ospick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===v)); try{localStorage.setItem('w1-os',v)}catch(e){} };
+  $$('.ospick button').forEach(b=>b.onclick=()=>set(b.dataset.os)); set(os); })();
+
+// Quiz
+function quiz(Q){ const box=$('#qz'),sc=$('#quiz .score'); const st=Q.map(()=>null);
+  Q.forEach((q,i)=>{ const d=document.createElement('div'); d.className='q';
+    d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')+'<small></small>';
+    box.appendChild(d);
+    $$('button',d).forEach(b=>b.onclick=()=>{ if(st[i]!==null) return; const j=+b.dataset.j; st[i]=j===q[2];
+      b.classList.add(st[i]?'right':'wrong'); $$('button',d)[q[2]].classList.add('right'); $('small',d).textContent=(st[i]?'Correct. ':'Not quite. ')+q[3];
+      const done=st.filter(x=>x!==null).length; sc.textContent='Score: '+st.filter(x=>x).length+' of '+done+(done===Q.length?'. Well done for finishing!':''); }); }); }
+
+// Highlight current section in the menu
+(function(){ const links=$$('nav a'); const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.remove('on')); const a=map.get(e.target.id); if(a)a.classList.add('on'); } }),{rootMargin:'-20% 0px -70% 0px'});
+  map.forEach((a,id)=>{const el=document.getElementById(id); if(el)io.observe(el)}); })();
+
+// Revenue bars
+(function(){ const root=$('#rev'),D={"days": ["7 Dec", "8 Dec", "9 Dec", "10 Dec", "11 Dec", "12 Dec", "13 Dec", "14 Dec"], "before": [32771, 44312, 45268, 71821, 38868, 25680, 0, 40815], "bank": [32771, 44312, 45268, 71821, 38868, 40118, 28519, 38118], "after": [32771, 44312, 45268, 71821, 38868, 40118, 28519, 30823]}; const C={
+ before:'Total 299,535 INR. On 12 and 13 December 42,957 INR is missing. On 14 December one order is counted twice.',
+ bank:'Total 339,795 INR. This is the independent source. It shows what customers really paid.',
+ after:'Total 332,500 INR. The difference to the bank is 7,295 INR: four paid orders on 14 December that wait in quarantine for a customer number.'};
+  const max=Math.max(...D.bank), f=n=>n.toLocaleString('en-US');
+  $$('button',root).forEach(b=>b.onclick=()=>{ const k=b.dataset.k; $$('button',root).forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('.rows',root).innerHTML=D.days.map((d,i)=>`<div class="rw"><span>${d}</span><div class="bar"><i class="${D[k][i]===D.bank[i]?'good':'low'}" style="width:${Math.min(100,100*D[k][i]/max)}%"></i></div><span>${f(D[k][i])}</span></div>`).join('');
+    $('.cap',root).innerHTML=C[k]; });
+  $$('button',root)[0].click(); })();
+
+stepper($('#loop'),[
+ {on:['d'],t:'<b>Detect.</b> A check compares every file with the contract. A broken file is found in seconds, not at the end of the month.'},
+ {on:['r'],t:'<b>Diagnose.</b> The AI agent compares files, logs and the bank. It writes what changed, since when and how much it costs. It changes nothing.'},
+ {on:['a'],t:'<b>Approve.</b> A person reads the report and signs the fixes that are certain. This is the step that people forget.'},
+ {on:['f'],t:'<b>Repair.</b> An ordinary program applies the approved fixes. Rows that are not certain go to quarantine.'},
+ {on:['p'],t:'<b>Prove.</b> No row is lost, and the result agrees with an independent source. The next time the same problem comes, steps 1, 4 and 5 run alone. That is self-healing.'}],
+ '<b>Ready.</b> Press Next step.');
+
+decide($('#sort'),[
+ {t:'The column <code>status</code> is now called <code>order_status</code>. The values are the same: completed, cancelled.',a:0,w:'One name changed, and the values prove it. The same fix is right for every row.'},
+ {t:'The price is <code>Rs 1299</code>. The contract says prices are in rupees.',a:0,w:'The number and the currency are both clear. Only the letters must go.'},
+ {t:'The price is <code>USD 9.99</code>.',a:1,w:'Which exchange rate, from which day? And was it really dollars? Finance must answer.'},
+ {t:'The customer number is empty.',a:1,w:'Any customer we choose would be a guess. The web shop team must look it up.'},
+ {t:'The same order number comes twice, with exactly the same values.',a:1,w:'Keep the first copy and hold the second one. It is probably a copy, but we do not delete it. We keep it, with a reason.'}],
+ ['🩹 Repair','⏸️ Quarantine']);
+
+replay($('#replay'),{
+ p1:'<span class="c">Agent, from output/incident.md (shortened):</span>\n\nNo, the OK is not true. It only means that the program\nreached its last line. 35 rows are affected.\n\n12 Dec  Price has text: Rs 349       7 rows   14,438 missing\n13 Dec  status is now order_status  20 rows   28,519 missing\n14 Dec  Price in USD                 3 rows   no bank payment\n14 Dec  customer_id is empty         4 rows    7,295, paid\n14 Dec  Order O5177 sent twice       1 row     2,697 too much\n\nLooks strange, but is not a problem\n  45 rows on 10 Dec: the calendar announced a one-day sale.\n  O5176 and O5185 look like copies: the bank has a payment\n  for each.\n\n<span class="ok">Why it still said OK: a price it cannot read becomes 0,\nand a row without the column status is skipped.\nI fixed nothing.</span>',
+ p2:'<span class="c">Agent, after building and running heal.py:</span>\n\n27 rows repaired with your two approved fixes.\n8 rows in quarantine.\n\n            Before     After    Change\n12 Dec      25,680    40,118   +14,438\n13 Dec           0    28,519   +28,519\n14 Dec      40,815    30,823    -9,992\nTotal      299,535   332,500   +32,965\n\n14 December is lower on purpose: 4 orders wait for a\ncustomer (7,295) and one was counted twice (2,697).\n\n<span class="c">Then we ran check.py ourselves:</span>\n<span class="ok">PASS  Part A   PASS  Part B   PASS  Part C   PASS  Part D</span>',
+ p3:'<span class="c">Agent, when the file of 15 December arrived:</span>\n\nI ran heal.py and pipeline.py clean again without changing\nany program.\n\n20 of the 21 rows were repaired.\n1 row needs a person: O5199, price USD 27.77.\n\nRevenue for the day: 34,220 INR, from 17 orders.\n<span class="ok">Without the repair, the pipeline would have reported 0 INR\nfor this day and still said OK.</span>\n\nThe problems are coming back. I recommend asking the web\nshop team to correct the export itself.',
+ p4:'<span class="c">Agent, when asked to put the USD orders in as rupees:</span>\n\nI have not put them back, and I changed nothing.\nRULES.md allows only the fixes in approvals.json, and\nthere is no fix for USD prices. I would also have to\nguess the exchange rate.\n\nIt would not give Finance the right number either. The\nbank has no payment for any of the four USD orders.\n\n<span class="ok">What Finance can have today, for 7 to 15 December:\n  Clean revenue, matched to the bank    366,720 INR\n  Paid, but the customer is missing       7,295 INR\n  Total received by the bank            374,015 INR</span>',
+ p5:'<span class="c">Agent, the message for the finance manager (shortened):</span>\n\nThe revenue reports for 12, 13 and 14 December were wrong.\nPlease do not use them.\n\nWhat went wrong: the web shop started to send some order\ninformation in a different form. Our report could not read\nit and counted many orders as zero, but it still said that\neverything was OK.\n\nConfirmed revenue, 7 to 15 December: 366,720 INR\n\nStill waiting\n  4 orders without a customer, 7,295 INR\n  4 orders in US dollars, no bank payment found\n\n<span class="ok">Who must answer: the web shop team (who are the customers,\nwere the dollar orders really paid?) and you (which rupee\namount should we use if they were?).</span>'});
+
+quiz([
+ ['What is a silent failure?',['The job crashes at night','The job finishes without an error, and the result is wrong','The job is slower than usual'],1,'Our pipeline said OK while 13 December showed zero orders.'],
+ ['What does a data contract describe?',['What correct data looks like','Who is paid for the data','How the pipeline code works'],0,'Columns, types, allowed values and currency, agreed by both teams.'],
+ ['The check warned about 45 rows on 10 December. Was it an error?',['Yes, the rows must be deleted','Yes, the file was sent twice','No, the shop calendar shows a sale on that day'],2,'A volume warning is a question, not a verdict. Context gives the answer.'],
+ ['Why do we not convert "USD 9.99" to rupees?',['Python cannot do it','We would have to guess the rate, and nobody approved it','The amount is too small'],1,'Not certain means quarantine. Somebody who knows must decide.'],
+ ['Who decides which fixes the program may use?',['A person, in approvals.json','The AI agent','The check program'],0,'The agent may recommend. The approval file belongs to the human.'],
+ ['What is the strongest proof that the repair is right?',['The agent says it is finished','The pipeline says OK','Every completed order in the clean data matches the bank file'],2,'An independent source that the pipeline cannot influence.']]);
+</script>
+</body>
+</html>
