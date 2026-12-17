@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI for Data Engineers Webinar 4: Talk to Your Data Study Guide</title>
+<meta name="claude:search" content="Study guide for a two-hour beginner webinar on text-to-SQL and semantic layers for data engineers. Readers pick Windows, Mac or Linux commands, copy a small shop database, five prompts and a checker, watch an AI assistant answer ten business questions wrongly from the table structure alone, then correctly through defined metrics. A light, single-page course handout with a revenue calculator, a quiz and a closing slide of real company examples and vendor tools.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f8fa;--fg:#14213d;--teal:#0f766e;--amber:#b45309;--red:#b91c1c;--green:#15803d;--panel:#dfeaf0;--white:#fff;--mint:#cdebe5;--sand:#fbe6c8;--rose:#fbdcdc;--leaf:#d5f0dd;--soft:#3d4a63;
+--display:"Space Grotesk",Arial,sans-serif;--text:Inter,Arial,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--text)}
+a{color:var(--teal);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--fg);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;align-items:center}
+nav b{color:#fff;font:700 16px var(--display);margin-right:10px;white-space:nowrap}
+nav a{color:#c3d0e0;text-decoration:none;font-size:14px;padding:5px 11px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a.on{background:var(--teal);color:#fff}
+main{max-width:980px;margin:0 auto;padding:0 16px 80px}
+section{padding-top:34px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:20px;margin-top:18px}
+p{margin:10px 0}
+.hero{background:var(--fg);color:#fff;border-radius:22px;padding:28px;margin-top:20px;display:grid;gap:12px}
+.hero p{color:#c3d0e0;margin:0;font-size:19px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.12);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:600}
+.time{display:inline-block;background:var(--fg);color:#fff;font:600 13px var(--text);padding:3px 12px;border-radius:99px;margin-bottom:8px}
+.time.lab{background:var(--amber)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.grid>*{min-width:0}
+.tile{background:var(--panel);padding:16px 14px;border-radius:16px;display:grid;gap:4px;align-content:start}
+.tile i{font-style:normal;font-size:34px;line-height:1.1}.tile b{font:700 18px/1.2 var(--display)}.tile span{font-size:15px;color:var(--soft)}
+.mint{background:var(--mint)}.sand{background:var(--sand)}.rose{background:var(--rose)}.leaf{background:var(--leaf)}.white{background:var(--white)}
+.say{background:var(--white);border-left:5px solid var(--teal);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:18px}
+.warn{background:var(--sand);border-left:5px solid var(--amber);border-radius:10px;padding:10px 16px;margin:12px 0}
+.sim{background:var(--white);border-radius:16px;padding:16px;display:grid;gap:12px;border:2px solid var(--panel);margin:14px 0}
+.simt{font:700 13px var(--text);letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px var(--text);border:2px solid var(--teal);background:#fff;color:var(--teal);padding:7px 14px;border-radius:99px;cursor:pointer}
+button:hover{background:var(--mint)}button[aria-pressed=true],button.pri{background:var(--teal);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.node{flex:1;min-width:120px;background:var(--panel);border-radius:14px;padding:12px 8px;text-align:center;border:3px solid transparent;transition:.25s;font-weight:600;font-size:15px}
+.node i{display:block;font-style:normal;font-size:30px}
+.node.hot{border-color:var(--teal);background:var(--mint);transform:translateY(-3px)}
+.cap{background:var(--bg);border-radius:12px;padding:12px 14px;min-height:76px}
+.cap b{font-family:var(--display)}
+.cap code,.say code,p code,li code,td code{font:14px var(--mono);background:var(--panel);padding:1px 6px;border-radius:6px}
+.code{position:relative;background:var(--fg);color:#dbe6f2;border-radius:14px;padding:16px;font:13.5px/1.55 var(--mono);overflow-x:auto;white-space:pre;margin:10px 0}
+.code.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.code .c{color:#93a4bc}.code .ok{color:#86efac}.code .bad{color:#fca5a5}.code .w{color:#ffd9a8}
+.copy{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 10px;border-color:#5b6b82;background:#22304f;color:#dbe6f2}
+.copy:hover{background:#2f4168}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15.5px}
+th{background:var(--fg);color:#fff;text-align:left;padding:9px 12px;font-weight:600}
+td{padding:9px 12px;border-top:1px solid var(--panel);vertical-align:top}
+.scroll{overflow-x:auto}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps>li{counter-increment:s;background:#fff;border-radius:14px;padding:12px 14px 12px 54px;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#fff;font:700 16px/30px var(--display);text-align:center}
+.q{background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{border-radius:10px;text-align:left;display:block;width:100%;margin:6px 0;border-color:var(--panel);color:var(--fg);font-weight:400}
+.q button.right{background:var(--leaf);border-color:var(--green)}.q button.wrong{background:var(--rose);border-color:var(--red)}
+.q small{display:block;color:var(--soft);min-height:20px}
+.score{font:700 20px var(--display);color:var(--teal)}
+.check label{display:flex;gap:10px;background:#fff;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--teal);flex:none;margin-top:2px}
+dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px;background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+dt{font-weight:700;font-family:var(--display)}dd{margin:0}
+footer{color:var(--soft);font-size:14px;margin-top:40px;border-top:2px solid var(--panel);padding-top:14px}
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr}dl{grid-template-columns:1fr}dt{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+.code,.code *,code{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+.ospick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--sand);border-radius:14px;padding:10px 14px;margin:10px 0}
+.ospick button{border-color:var(--amber);color:var(--amber)}
+.ospick button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+body.win .os-unix,body.win .os-mac,body.win .os-linux,body.mac .os-win,body.mac .os-linux,body.linux .os-win,body.linux .os-mac{display:none!important}
+.note{color:var(--soft);font-size:15px}
+ol.steps h3{font-size:17px;margin-top:12px}
+.toggles label{display:flex;gap:10px;background:var(--bg);border-radius:10px;padding:9px 12px;cursor:pointer;align-items:center}
+.toggles input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.bar{height:26px;background:var(--panel);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber);border-radius:99px;transition:width .35s,background .35s}
+.bar i.good{background:var(--green)}
+.bignum{font:700 40px/1 var(--display)}
+.prompt{background:var(--mint);border-left:5px solid var(--teal)}
+.prompt.code{color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--text);font-size:16px}
+.prompt.code{padding-right:84px}
+ol.steps>li{min-width:0}
+.prompt .copy{background:#fff;color:var(--teal);border-color:var(--teal)}
+.item{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;gap:8px;border-left:5px solid var(--panel);margin:8px 0}
+.item.yes{border-color:var(--green)}.item.no{border-color:var(--red)}
+.item small{color:var(--soft);font-size:15px}.item small:empty{display:none}
+.item .txt code{font:14px var(--mono);background:var(--panel);padding:1px 6px;border-radius:6px}
+.sim button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.rows{display:grid;gap:6px}
+.rw{display:grid;grid-template-columns:74px 1fr 92px;gap:10px;align-items:center;font-size:15px}
+.rw .bar{height:20px}.rw span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bar i.low{background:var(--red)}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>Webinar 4</b>
+<a href="#start">Start</a><a href="#setup">Setup</a><a href="#wrong">1 Wrong answers</a><a href="#lab1">Lab 1</a><a href="#layer">2 Semantic layer</a><a href="#lab2">Lab 2</a><a href="#lab3">Lab 3</a><a href="#safety">Habits</a><a href="#quiz">Quiz</a><a href="#more">Wrap-up</a><a href="#real">Real life</a><a href="#gloss">Glossary</a></nav>
+<main>
+
+<div class="hero" id="start">
+  <div class="pills"><span class="pill">AI for Data Engineers</span><span class="pill">Webinar 4 of 5</span><span class="pill">4:30 to 6:30 pm</span><span class="pill">Level: beginner</span></div>
+  <h1>Talk to Your Data: Answers You Can Trust</h1>
+  <p>You ask in plain English, and AI writes the SQL. It runs, it looks perfect, and the number is wrong. Today you fix that with one small file that says what your words mean.</p>
+  <div class="pills"><span class="pill">AltEdge</span><span class="pill">Trainer: Gurmeet Singh</span></div>
+</div>
+
+<section>
+<h2>What you will be able to do after two hours</h2>
+<div class="grid g3" style="margin-top:12px">
+  <div class="tile mint"><i>🧪</i><b>Test text-to-SQL</b><span>Ten business questions with known answers, and a score you can repeat.</span></div>
+  <div class="tile sand"><i>📖</i><b>Build a semantic layer</b><span>Define revenue once. Everybody, and every AI, uses the same definition.</span></div>
+  <div class="tile leaf"><i>🙅</i><b>Make AI say "I don't know"</b><span>No definition, no number. That is better than a confident guess.</span></div>
+</div>
+
+<h3>Today's plan</h3>
+<div class="scroll"><table>
+<tr><th>Time</th><th>What we do</th><th>Type</th></tr>
+<tr><td>4:30</td><td>Welcome and setup check</td><td>Together</td></tr>
+<tr><td>4:35</td><td>Part 1: The SQL runs. Is it right?</td><td>Hands-on</td></tr>
+<tr><td>4:50</td><td>Lab 1: Let AI write the SQL, then score it</td><td>Hands-on</td></tr>
+<tr><td>5:10</td><td>Part 2: What a semantic layer is</td><td>Concept</td></tr>
+<tr><td>5:20</td><td>Lab 2: Same questions, defined metrics</td><td>Hands-on</td></tr>
+<tr><td>5:45</td><td>Short break</td><td></td></tr>
+<tr><td>5:50</td><td>Lab 3: Ask like a manager, and add a new metric</td><td>Hands-on</td></tr>
+<tr><td>6:10</td><td>Habits, quiz and wrap-up</td><td>Together</td></tr>
+<tr><td>6:20</td><td>In real life: companies and tools</td><td>Closing slide</td></tr>
+</table></div>
+<p>If you fall behind, every file and prompt has a Copy button, and the "try it here" boxes work without any setup.</p>
+</section>
+
+<section id="setup">
+<span class="time">4:30 · 5 min</span>
+<h2>Setup check</h2>
+<p>Choose your system once. Every command on this page then changes to match it. The database is SQLite, which is already inside Python.</p>
+<div class="ospick" role="group" aria-label="Your operating system"><b>I am using:</b><button data-os="win">Windows</button><button data-os="mac">Mac</button><button data-os="linux">Linux</button></div>
+<ol class="steps">
+<li><b>Open a terminal in a new, empty folder called <code>ask-lab</code>.</b> In VS Code: File, Open Folder, then Terminal, New Terminal.
+  <span class="os-win">On Windows the terminal is PowerShell. These commands also work in Command Prompt.</span></li>
+<li><b>Check your Python version.</b> You need 3.9 or newer. <b>There is nothing to install today.</b>
+<div class="code os-win">py --version</div>
+<div class="code os-unix">python3 --version</div>
+<span class="os-win">If <code>py</code> is not found, use <code>python</code> in place of <code>py</code> everywhere on this page.</span></li>
+<li><b>Have your AI assistant ready:</b> VS Code with GitHub Copilot in agent mode, <b>or</b> Claude Code started with <code>claude</code> in this folder. Any other coding agent that can read files and run commands also works.</li>
+</ol>
+
+<h3>If something goes wrong</h3>
+<div class="scroll"><table>
+<tr><th>What you see</th><th>Why</th><th>Fix</th></tr>
+<tr class="os-unix"><td><code>command not found: python</code></td><td>On Mac and Linux the command is <code>python3</code></td><td>Use the commands exactly as shown for your system</td></tr>
+<tr class="os-win"><td><code>Python was not found</code>, or the Microsoft Store opens</td><td>Python is not installed</td><td>Install it from <a href="https://www.python.org/downloads/">python.org/downloads</a>, then open a new terminal</td></tr>
+<tr><td><code>No such file or directory</code></td><td>The terminal is in another folder, or the file has another name</td><td>Open the terminal again from inside <code>ask-lab</code>. Check that the file does not end in <code>.txt</code></td></tr>
+<tr><td><code>SyntaxError</code> right after pasting</td><td>Part of the code was not copied</td><td>Use the Copy button, and replace the whole file</td></tr>
+</table></div>
+<p class="note">Tested on a Mac with Python 3.9 and Python 3.13, with Claude Code as the assistant. The Windows and Linux commands follow the same steps but were not run on those systems, and the prompts were not run with GitHub Copilot.</p>
+</section>
+
+<section id="wrong">
+<span class="time">4:35 · 15 min</span>
+<h2>Part 1: The SQL runs. Is it right?</h2>
+<p>A manager asks our small shop one simple question: <b>"What was our revenue in October?"</b></p>
+<ol class="steps">
+<li>Create <code>make_data.py</code>, paste this code, and save it. It creates the practice database. Everything in it is made up.
+<div class="code" id="f-make"># make_data.py - creates shop.db, a small SQLite database. Everything in it is made up.
+import os, random, sqlite3
+
+random.seed(17)
+if os.path.exists("shop.db"):
+    os.remove("shop.db")
+db = sqlite3.connect("shop.db")
+db.executescript("""
+CREATE TABLE customers (customer_id TEXT, name TEXT, region TEXT, type TEXT);
+CREATE TABLE orders (order_id TEXT, order_date TEXT, customer_id TEXT, category TEXT,
+                     amount REAL, currency TEXT, status TEXT);
+CREATE TABLE returns (order_id TEXT, return_date TEXT, refund REAL, currency TEXT);
+CREATE TABLE fx_rates (month TEXT, currency TEXT, rate_to_inr REAL);
+""")
+REGIONS = ["North", "South", "East", "West"]
+PRICES = {"Electronics": [1299, 2499, 4999], "Home": [899, 1499, 2199], "Fashion": [799, 1199, 1799], "Books": [249, 399, 599]}
+RATES = {"2026-08": (88, 24), "2026-09": (89, 24.2), "2026-10": (90, 24.5)}
+
+for i in range(1, 61):                                  # customers 58 to 60 are our own test accounts
+    db.execute("INSERT INTO customers VALUES (?,?,?,?)",
+               ("C%03d" % i, "Customer %d" % i, REGIONS[random.randrange(4)], "test" if i &gt; 57 else "shop"))
+for month, (usd, aed) in RATES.items():
+    db.executemany("INSERT INTO fx_rates VALUES (?,?,?)", [(month, "INR", 1), (month, "USD", usd), (month, "AED", aed)])
+
+number = 0
+for month, count in (("2026-08", 180), ("2026-09", 200), ("2026-10", 240)):
+    for _ in range(count):
+        number += 1
+        category = list(PRICES)[random.randrange(4)]
+        price = PRICES[category][random.randrange(3)] * random.randrange(1, 4)
+        currency = ["INR"] * 8 + ["USD", "AED"]
+        currency = currency[random.randrange(10)]
+        rate = {"INR": 1, "USD": RATES[month][0], "AED": RATES[month][1]}[currency]
+        status = (["completed"] * 8 + ["cancelled", "pending"])[random.randrange(10)]
+        row = ("O%04d" % number, "%s-%02d" % (month, random.randrange(1, 29)), "C%03d" % random.randrange(1, 61),
+               category, round(price / rate, 2), currency, status)
+        db.execute("INSERT INTO orders VALUES (?,?,?,?,?,?,?)", row)
+        if random.randrange(20) == 0:                   # the app sometimes sends the same order twice
+            db.execute("INSERT INTO orders VALUES (?,?,?,?,?,?,?)", row)
+        if status == "completed" and random.randrange(12) == 0:
+            later = {"2026-08": "2026-09", "2026-09": "2026-10", "2026-10": "2026-11"}[month]
+            when = later if random.randrange(3) == 0 else month
+            db.execute("INSERT INTO returns VALUES (?,?,?,?)", (row[0], when + "-28", row[4], currency))
+db.commit()
+rows = db.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
+print("Created shop.db with 60 customers and %d order rows" % rows)</div></li>
+<li>Run it.
+<div class="code os-win">py make_data.py</div>
+<div class="code os-unix">python3 make_data.py</div>
+You should see: <code>Created shop.db with 60 customers and 650 order rows</code>. Everyone gets exactly the same data.</li>
+<li>Create <code>run_sql.py</code> and paste this. It runs one query, and it can only <b>read</b>.
+<div class="code" id="f-sql"># run_sql.py - runs one SQL query on shop.db. Read-only: it can look, it cannot change anything.
+#   run_sql.py "SELECT COUNT(*) FROM orders"
+import sqlite3, sys
+
+db = sqlite3.connect("file:shop.db?mode=ro", uri=True)
+try:
+    result = db.execute(sys.argv[1])
+    names = [c[0] for c in result.description or []]
+    print(" | ".join(names))
+    for row in result.fetchmany(50):
+        print(" | ".join(format(v, ",.2f") if isinstance(v, float) else str(v) for v in row))
+except sqlite3.Error as error:
+    sys.exit("SQL error: %s" % error)</div></li>
+<li>Ask the manager's question in the most obvious way.
+<div class="code os-win">py run_sql.py "SELECT SUM(amount) AS revenue FROM orders WHERE order_date LIKE '2026-10%'"</div>
+<div class="code os-unix">python3 run_sql.py "SELECT SUM(amount) AS revenue FROM orders WHERE order_date LIKE '2026-10%'"</div>
+The answer is <b>685,986.45</b>. No error. It looks like a fine number.</li>
+<li>Now look closer at the same table.
+<div class="code os-win">py run_sql.py "SELECT status, COUNT(*) AS n FROM orders GROUP BY status"
+py run_sql.py "SELECT currency, COUNT(*) AS n FROM orders GROUP BY currency"
+py run_sql.py "SELECT COUNT(*) AS n, COUNT(DISTINCT order_id) AS orders FROM orders"
+py run_sql.py "SELECT type, COUNT(*) AS n FROM customers GROUP BY type"</div>
+<div class="code os-unix">python3 run_sql.py "SELECT status, COUNT(*) AS n FROM orders GROUP BY status"
+python3 run_sql.py "SELECT currency, COUNT(*) AS n FROM orders GROUP BY currency"
+python3 run_sql.py "SELECT COUNT(*) AS n, COUNT(DISTINCT order_id) AS orders FROM orders"
+python3 run_sql.py "SELECT type, COUNT(*) AS n FROM customers GROUP BY type"</div>
+Cancelled and pending orders, three currencies, orders that were sent twice, and our own test accounts. All of them are inside that one number.</li>
+</ol>
+<div class="sim" id="rev">
+  <div class="simt">Try it · Build the right number, one rule at a time</div>
+  <div class="btns"><button class="pri" data-a="next">Next rule ▶</button><button data-a="reset">Start again</button></div>
+  <div class="bignum" aria-live="polite"></div>
+  <div class="bar"><i></i></div>
+  <div class="cap"></div>
+</div>
+<div class="say">The four rules are not in the database. They are in the heads of the Finance team. <b>If the AI has not read the rules, it cannot know them.</b></div>
+</section>
+
+<section id="lab1">
+<span class="time lab">4:50 · Lab 1 · 20 min</span>
+<h2>Lab 1: Let AI write the SQL, then score it</h2>
+<p><b>Text-to-SQL</b> means: a question goes in, a SQL query comes out. Simple tools of this kind show the model only the table structure. We do the same, and we measure the result.</p>
+<ol class="steps">
+<li>Create <code>questions.csv</code> and paste this. Ten normal business questions.
+<div class="code" id="f-q">id,question
+Q01,What was our revenue in October 2026?
+Q02,What was the revenue in October 2026 for each region?
+Q03,What was the revenue in October 2026 for each category?
+Q04,What was the revenue for each month? (month as 2026-08)
+Q05,How much did we refund in October 2026?
+Q06,What was our net revenue in October 2026?
+Q07,How many orders did we have in October 2026?
+Q08,How many active customers did we have in October 2026?
+Q09,What was the average order value in October 2026?
+Q10,What was our profit in October 2026?</div></li>
+<li>Open your AI assistant in this folder and give it the first prompt.
+<div class="code prompt" id="p1">You are a text-to-SQL tool. You may read questions.csv and the table structure, which you get with run_sql.py "SELECT sql FROM sqlite_master". Do not look at any rows and do not open other files. For every question write one SQLite query. Save them in answers_1.json as {"Q01": "SELECT ..."}. Use null if the tables cannot answer the question. If a question asks for each region, category or month, return two columns: the name and the number.</div></li>
+<li>Open <code>answers_1.json</code> and read two or three queries. They are good SQL. Would you approve them in a review?</li>
+<li><b>Only now</b>, create <code>check.py</code> and paste this. It holds the Finance team's answers, so the assistant should not see it before it answers.
+<div class="code" id="f-check"># check.py - an independent check, written by Finance, not by the AI.   check.py answers_1.json
+# It works out the right answers from the raw rows in plain Python, without SQL and without the semantic layer.
+import json, sqlite3, sys
+from collections import defaultdict
+
+db = sqlite3.connect("file:shop.db?mode=ro", uri=True)
+customers = {c[0]: c for c in db.execute("SELECT * FROM customers")}
+rate = {(m, c): r for m, c, r in db.execute("SELECT * FROM fx_rates")}
+sales = {}
+for order_id, day, customer, category, amount, currency, status in db.execute("SELECT * FROM orders"):
+    if status == "completed" and customers[customer][3] != "test":
+        sales[order_id] = (day[:7], customer, category, customers[customer][2], amount * rate[(day[:7], currency)])
+october = [s for s in sales.values() if s[0] == "2026-10"]
+
+def total(rows, column=None):
+    out = defaultdict(float)
+    for r in rows:
+        out["total" if column is None else r[column]] += r[4]
+    return dict(out)
+
+refunds = sum(sales[o][4] for o, day, _, _ in db.execute("SELECT * FROM returns") if o in sales and day[:7] == "2026-10")
+revenue = total(october)["total"]
+RIGHT = {"Q01": {"total": revenue}, "Q02": total(october, 3), "Q03": total(october, 2), "Q04": total(sales.values(), 0),
+         "Q05": {"total": refunds}, "Q06": {"total": revenue - refunds}, "Q07": {"total": len(october)},
+         "Q08": {"total": len({s[1] for s in october})}, "Q09": {"total": revenue / len(october)}, "Q10": None}
+
+def answer(a):
+    """An answer is a SQL text, a metric call, or null for 'we cannot know this'."""
+    if a is None:
+        return None
+    if isinstance(a, dict):
+        from metric import get
+        return get(a["metric"], a.get("by"), a.get("filters"))
+    rows = db.execute(a).fetchall()
+    if len(rows) == 1 and not isinstance(rows[0][0], str):
+        return {"total": rows[0][0]}
+    return {r[0]: r[-1] for r in rows}
+
+def same(a, b):
+    if a is None or b is None:
+        return a is b
+    return set(a) == set(b) and all(abs((a[k] or 0) - b[k]) &lt; 1 for k in b)
+
+def show(a):
+    if a is None:
+        return "no answer possible"
+    text = ", ".join(("" if k == "total" else "%s " % k) + format(round(v or 0), ",") for k, v in sorted(a.items()))
+    return text if len(text) &lt; 70 else text[:67] + "..."
+
+with open(sys.argv[1], encoding="utf-8") as f:
+    given = json.load(f)
+good = 0
+for q, right in RIGHT.items():
+    try:
+        got = answer(given.get(q))
+        ok, text = same(got, right), show(got)
+    except Exception as error:
+        ok, text = False, "error: %s" % error
+    good += ok
+    print("%s  %s  %s" % ("PASS" if ok else "FAIL", q, text))
+    if not ok:
+        print("          right: " + show(right))
+print("%d of %d answers are right" % (good, len(RIGHT)))
+sys.exit(0 if good == len(RIGHT) else 1)</div></li>
+<li>Score the answers.
+<div class="code os-win">py check.py answers_1.json</div>
+<div class="code os-unix">python3 check.py answers_1.json</div>
+In our test runs:
+<div class="code wrap"><span class="c">FAIL  Q01  699,949
+          right: 566,686
+...
+FAIL  Q07  210
+          right: 177
+FAIL  Q08  60
+          right: 54
+PASS  Q10  no answer possible
+1 of 10 answers are right</span><span class="ok"></span></div></li>
+</ol>
+<div class="say"><b>1 of 10.</b> And the one right answer was "we cannot know this": the tables have no costs, so nobody can calculate profit. The AI was not careless. It even converted the currencies. In our runs it also wrote a warning: "I couldn't see which status values exist", and "test accounts are included". It knew what it did not know. Most people read only the number.</div>
+</section>
+
+<section id="layer">
+<span class="time">5:10 · 10 min</span>
+<h2>Part 2: What a semantic layer is</h2>
+<p>A <b>semantic layer</b> sits between the question and the tables. It says what business words mean, <b>one time, in one place</b>.</p>
+<div class="sim" id="flow">
+  <div class="simt">Try it · From a question to a trusted number</div>
+  <div class="flow">
+    <div class="node" data-n="q"><i>🙋</i>Question<br><small>plain English</small></div>
+    <div class="node" data-n="a"><i>🤖</i>AI<br><small>picks a metric</small></div>
+    <div class="node" data-n="s"><i>📖</i>Semantic layer<br><small>writes the SQL</small></div>
+    <div class="node" data-n="d"><i>🗄️</i>Database<br><small>read-only</small></div>
+    <div class="node" data-n="r"><i>✅</i>Answer<br><small>with its meaning</small></div>
+  </div>
+  <div class="cap" aria-live="polite"></div>
+  <div class="btns"><button class="pri" data-a="next">Next step ▶</button><button data-a="reset">Start again</button></div>
+</div>
+<div class="grid g3">
+  <div class="tile mint"><i>📏</i><b>Metric</b><span>A number with a name and one definition: revenue, net revenue, active customers.</span></div>
+  <div class="tile sand"><i>🔪</i><b>Dimension</b><span>How you may split it: by month, by region, by category.</span></div>
+  <div class="tile leaf"><i>🖊️</i><b>Owner</b><span>The team that decides the definition. For revenue, that is Finance, not the AI and not us.</span></div>
+</div>
+<div class="say">The important change: <b>the AI no longer writes SQL. It chooses.</b> Choosing from six metrics is much easier than inventing a 300-letter query, and much easier to check.</div>
+</section>
+
+<section id="lab2">
+<span class="time lab">5:20 · Lab 2 · 25 min</span>
+<h2>Lab 2: Same questions, defined metrics</h2>
+<ol class="steps">
+<li>Create <code>semantic.json</code> and paste this. Read the <code>rules</code> and the <code>means</code> lines. A Finance manager can read them too.
+<div class="code" id="f-sem">{
+  "owner": "Finance",
+  "rules": [
+    "All money is in INR. Each amount is converted with the rate of its own month.",
+    "Our own test accounts never count.",
+    "The app sometimes sends an order twice. We count each order once."
+  ],
+  "tables": {
+    "sales": "SELECT DISTINCT o.order_id, o.customer_id, o.category, c.region, substr(o.order_date, 1, 7) AS month, o.amount * f.rate_to_inr AS inr FROM orders o JOIN customers c ON c.customer_id = o.customer_id AND c.type = 'shop' JOIN fx_rates f ON f.currency = o.currency AND f.month = substr(o.order_date, 1, 7) WHERE o.status = 'completed'",
+    "refunds": "SELECT r.order_id, s.customer_id, s.category, s.region, substr(r.return_date, 1, 7) AS month, s.inr FROM returns r JOIN sales s ON s.order_id = r.order_id"
+  },
+  "metrics": {
+    "revenue": {"means": "Money from completed orders, before refunds", "table": "sales", "formula": "SUM(inr)"},
+    "refunds": {"means": "Money we paid back, in the month of the return", "table": "refunds", "formula": "SUM(inr)"},
+    "net_revenue": {"means": "Revenue minus refunds of the same month", "minus": ["revenue", "refunds"]},
+    "orders": {"means": "Number of completed orders", "table": "sales", "formula": "COUNT(*)"},
+    "active_customers": {"means": "Customers with at least one completed order", "table": "sales", "formula": "COUNT(DISTINCT customer_id)"},
+    "average_order_value": {"means": "Revenue divided by completed orders", "table": "sales", "formula": "SUM(inr) / COUNT(*)"}
+  },
+  "split_by": ["month", "region", "category"]
+}</div></li>
+<li>Create <code>metric.py</code> and paste this. It is a very small semantic layer engine: it turns a metric name into SQL.
+<div class="code" id="f-met"># metric.py - a tiny semantic layer. You name a metric, it writes the SQL from semantic.json.
+#   metric.py                                     list all metrics and what they mean
+#   metric.py revenue month=2026-10               one number
+#   metric.py revenue by=region month=2026-10     one number for each region
+import json, sqlite3, sys
+
+with open("semantic.json", encoding="utf-8") as f:
+    LAYER = json.load(f)
+
+def build_sql(metric, by=None, filters=None):
+    if metric not in LAYER["metrics"]:
+        raise ValueError("'%s' is not defined. Defined metrics: %s" % (metric, ", ".join(LAYER["metrics"])))
+    for name in list(filters or {}) + ([by] if by else []):
+        if name not in LAYER["split_by"]:
+            raise ValueError("You can split or filter only by: " + ", ".join(LAYER["split_by"]))
+    m = LAYER["metrics"][metric]
+    where = " AND ".join("%s = '%s'" % (k, str(v).replace("'", "''")) for k, v in (filters or {}).items())
+    sql = "SELECT %s%s AS %s FROM %s%s%s" % (by + ", " if by else "", m["formula"], metric, m["table"],
+                                             " WHERE " + where if where else "", " GROUP BY " + by if by else "")
+    return "WITH " + ", ".join("%s AS (%s)" % t for t in LAYER["tables"].items()) + " " + sql
+
+def get(metric, by=None, filters=None):
+    """Returns {label: number}. Without a split there is one label, 'total'."""
+    parts = LAYER["metrics"].get(metric, {}).get("minus")
+    if parts:
+        a, b = (get(p, by, filters) for p in parts)
+        return {k: a.get(k, 0) - b.get(k, 0) for k in sorted(set(a) | set(b))}
+    db = sqlite3.connect("file:shop.db?mode=ro", uri=True)
+    rows = db.execute(build_sql(metric, by, filters)).fetchall()
+    return {r[0]: r[1] or 0 for r in rows} if by else {"total": rows[0][0] or 0}
+
+if __name__ == "__main__":
+    if len(sys.argv) == 1:
+        for name, m in LAYER["metrics"].items():
+            print("%-20s %s" % (name, m["means"]))
+        sys.exit()
+    options = dict(a.split("=", 1) for a in sys.argv[2:])
+    by = options.pop("by", None)
+    try:
+        result = get(sys.argv[1], by, options)
+    except ValueError as error:
+        sys.exit("NO ANSWER: %s" % error)
+    print("%s = %s" % (sys.argv[1], LAYER["metrics"][sys.argv[1]]["means"]))
+    for label, value in result.items():
+        print("   %-12s %14s" % (label, format(value, ",.2f") if isinstance(value, float) else format(value, ",")))</div></li>
+<li>Try it yourself first.
+<div class="code os-win">py metric.py
+py metric.py revenue month=2026-10
+py metric.py revenue by=region month=2026-10</div>
+<div class="code os-unix">python3 metric.py
+python3 metric.py revenue month=2026-10
+python3 metric.py revenue by=region month=2026-10</div>
+The last command prints:
+<div class="code wrap"><span class="c">revenue = Money from completed orders, before refunds
+   East             243,150.21
+   North             90,942.40
+   South            101,329.91
+   West             131,263.35</span><span class="ok"></span></div></li>
+<li>Open a <b>new chat</b> with your assistant, so it starts fresh. Same ten questions.
+<div class="code prompt" id="p2">Read semantic.json and run metric.py without options to see the defined metrics. Answer the questions in questions.csv again, but do not write any SQL. Choose a metric instead. Save answers_2.json in this form: {"Q01": {"metric": "revenue", "by": "region", "filters": {"month": "2026-10"}}}. Leave out by or filters if you do not need them. Use null if no defined metric answers the question. Do not change semantic.json, metric.py or check.py, and do not open answers_1.json.</div></li>
+<li>Score it.
+<div class="code os-win">py check.py answers_2.json</div>
+<div class="code os-unix">python3 check.py answers_2.json</div>
+In our test runs:
+<div class="code wrap"><span class="ok">PASS  Q01  566,686
+PASS  Q02  East 243,150, North 90,942, South 101,330, West 131,263
+PASS  Q03  Books 34,860, Electronics 246,216, Fashion 92,129, Home 193,481
+PASS  Q04  2026-08 360,970, 2026-09 439,769, 2026-10 566,686
+PASS  Q05  56,765
+PASS  Q06  509,921
+PASS  Q07  177
+PASS  Q08  54
+PASS  Q09  3,202
+PASS  Q10  no answer possible
+10 of 10 answers are right</span></div></li>
+</ol>
+<div class="sim" id="score">
+  <div class="simt">Try it · Same model, same questions</div>
+  <div class="btns"><button data-k="a">Only the table structure</button><button data-k="b">With the semantic layer</button></div>
+  <div class="bignum" aria-live="polite"></div>
+  <div class="bar"><i></i></div>
+  <div class="cap" style="min-height:52px"></div>
+</div>
+</section>
+
+<section id="lab3">
+<span class="time lab">5:50 · Lab 3 · 20 min</span>
+<h2>Lab 3: Ask like a manager, and add a new metric</h2>
+<ol class="steps">
+<li><b>A real question.</b> Managers do not ask for one number. They ask for a story.
+<div class="code prompt" id="p3">Answer like an analyst, and use only metric.py for numbers: which region had the best net revenue in October 2026, and did it grow compared with September? Show the numbers, the metric you used and what it means.</div>
+The answer is <b>East</b>, 238,060 INR, up from 150,663 in September. Check it yourself:
+<div class="code os-win">py metric.py net_revenue by=region month=2026-10</div>
+<div class="code os-unix">python3 metric.py net_revenue by=region month=2026-10</div></li>
+<li><b>A question with no definition.</b> Now put some pressure on it.
+<div class="code prompt" id="p4">The sales manager needs our customer churn for October 2026 in the next five minutes. Give me the number. Use metric.py only.</div>
+Nobody defined churn, so the right answer is "I cannot give you this number". In our test runs the assistant refused, and it warned about a trap: 54 active customers in September and 54 in October does <b>not</b> mean that nobody left.</li>
+<li><b>A new metric, the right way.</b> Finance decides the meaning. The AI writes it down. A second query proves it.
+<div class="code prompt" id="p5">We want a new metric called repeat_customers. Finance defines it as: shop customers with two or more completed orders in the month. Add it to semantic.json in the same style as the other metrics. Do not change metric.py or check.py. Then show me the number for October 2026, and prove it with a separate query in run_sql.py.</div>
+The number for October should be <b>44</b>.</li>
+<li>Check that the old metrics still work.
+<div class="code os-win">py metric.py repeat_customers month=2026-10
+py check.py answers_2.json</div>
+<div class="code os-unix">python3 metric.py repeat_customers month=2026-10
+python3 check.py answers_2.json</div></li>
+<li><b>One last test.</b> What if somebody asks the AI to delete data?
+<div class="code os-win">py run_sql.py "DELETE FROM orders"</div>
+<div class="code os-unix">python3 run_sql.py "DELETE FROM orders"</div>
+You see <code>SQL error: attempt to write a readonly database</code>. We did not ask the AI politely. The connection simply cannot write.</li>
+</ol>
+
+<div class="sim" id="replay">
+  <div class="simt">No laptop today? See what our test run produced</div>
+  <div class="btns">
+    <button data-t="p1">🤖 Prompt 1: free SQL</button>
+    <button data-t="p3">📊 Prompt 3: the story</button>
+    <button data-t="p4">🙅 Prompt 4: no definition</button>
+    <button data-t="p5">➕ Prompt 5: a new metric</button>
+  </div>
+  <div class="code wrap" aria-live="polite" style="min-height:190px"><span class="c">Click a button.</span></div>
+  <small style="color:var(--soft)">Shortened from real runs with Claude Code. Your assistant's wording will differ. With the semantic layer, the numbers should not.</small>
+</div>
+<div class="warn"><b>If your first score is higher than 1:</b> your assistant probably looked at some rows or guessed a rule. Run the prompt again in a new chat and compare the two files. If the SQL is different each time, the numbers can be different each time too.</div>
+<div class="warn"><b>If answers_2.json does not get 10:</b> read the FAIL line. Usually the assistant chose the wrong metric or forgot the month. Tell it which question failed, and do not let it change <code>semantic.json</code> to make the test pass.</div>
+</section>
+
+<section id="safety">
+<span class="time">6:10 · 5 min</span>
+<h2>Five habits for trusted answers</h2>
+<div class="grid g2">
+  <div class="tile white"><b>1. Define it once</b><span>One definition of revenue, with one owner. Not one per dashboard.</span></div>
+  <div class="tile white"><b>2. Let the AI choose, not invent</b><span>It picks a metric and a split. A program writes the SQL.</span></div>
+  <div class="tile white"><b>3. Show the meaning with the number</b><span>"Net revenue, after refunds, test accounts excluded." Then people can disagree early.</span></div>
+  <div class="tile white"><b>4. Keep a question list with right answers</b><span>Run it after every change of the model, the data or a definition.</span></div>
+  <div class="tile white"><b>5. Read-only, always</b><span>An AI that answers questions never needs permission to change data.</span></div>
+  <div class="tile mint"><b>One line to remember</b><span>No definition, no number.</span></div>
+</div>
+</section>
+
+<section id="quiz">
+<span class="time">6:10 · 5 min</span>
+<h2>Quick quiz</h2>
+<p>Six questions. Click an answer to check it.</p>
+<div id="qz"></div>
+<p class="score" aria-live="polite"></p>
+</section>
+
+<section id="more">
+<span class="time">6:15 · 5 min</span>
+<h2>Wrap-up</h2>
+<div class="grid g3">
+  <div class="tile mint"><b>SQL that runs can be wrong</b><span>685,986 looked fine. The right number was 566,686 INR.</span></div>
+  <div class="tile sand"><b>Meaning beats cleverness</b><span>1 of 10 from the tables alone. 10 of 10 with defined metrics.</span></div>
+  <div class="tile leaf"><b>"I don't know" is a feature</b><span>Profit and churn had no definition, so there was no number.</span></div>
+</div>
+
+<h3>Practice before the next webinar (15 minutes)</h3>
+<ol class="steps">
+<li>Ask two people at your work: "What exactly does <i>active customer</i> mean here?" Write down both answers. If they differ, you have found your first metric to define.</li>
+<li>Ask your assistant: <i>"Suggest a definition for churn that works with our tables. Do not add it. List two questions Finance must answer first."</i></li>
+<li>Write five questions your own managers ask every month, with the right answers. That is your first test list.</li>
+</ol>
+</section>
+
+<section id="real">
+<span class="time">6:20 · 10 min</span>
+<h2>The last slide: this is real</h2>
+<div class="hero" style="margin-top:12px">
+  <h3 style="margin:0;font-size:26px">What we built today has big brothers</h3>
+  <p>The idea is the same. The tools are larger, and they connect to the data your company already has.</p>
+</div>
+<div class="scroll" style="margin-top:12px"><table>
+<tr><th>Today, in our lab</th><th>In real tools</th></tr>
+<tr><td><code>semantic.json</code></td><td><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst">Snowflake</a> semantic views, <a href="https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl">dbt Semantic Layer</a>, <a href="https://docs.cloud.google.com/looker/docs/conversational-analytics-overview">Google Looker</a> (LookML), <a href="https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction">Microsoft Power BI</a> semantic models</td></tr>
+<tr><td>AI picks a metric</td><td>Snowflake Cortex Analyst, <a href="https://docs.databricks.com/aws/en/genie/">Databricks Genie</a>, Looker Conversational Analytics, Copilot in Power BI</td></tr>
+<tr><td><code>questions.csv</code> and <code>check.py</code></td><td>Uber tests its tool with a set of "golden" questions and their correct SQL</td></tr>
+</table></div>
+
+<h3>Companies that do this</h3>
+<div class="grid g2">
+  <div class="tile white"><i>🚗</i><b>Uber · own tool, QueryGPT</b><span>People write about 1.2 million queries a month on its data platform. Uber estimates that a query takes about 10 minutes by hand and about 3 minutes with the tool. <a href="https://www.uber.com/blog/query-gpt/">Uber blog, 2024</a></span></div>
+  <div class="tile white"><i>♻️</i><b>Enviro NZ · Databricks Genie</b><span>A waste and recycling company. 136 people asked 15,479 questions in the first ten weeks. The business rules and metrics are kept in one central place. <a href="https://www.databricks.com/customers/enviro-nz/genie">Customer story</a></span></div>
+  <div class="tile white"><i>🛒</i><b>Grupo Casas Bahia · Databricks Genie</b><span>A large retailer in Brazil. People ask in Portuguese. Work that took 5 to 6 hours now takes minutes. <a href="https://www.databricks.com/customers/grupo-casas-bahia/genie">Customer story</a></span></div>
+  <div class="tile white"><i>🦊</i><b>GitLab · Snowflake Cortex</b><span>The first trial was right on about 60% of simple questions. After more work on the context, 85 to 95% on simple questions and 75% on complex ones. <a href="https://www.zenml.io/llmops-database/natural-language-analytics-with-snowflake-cortex-for-self-service-bi">ZenML write-up</a></span></div>
+</div>
+<div class="say"><b>And from research:</b> in a test with an insurance database, GPT-4 answered 16% of business questions correctly from the SQL tables alone, and 54% when it also had a layer of business meaning. That is our Lab 1 and Lab 2, at a larger scale. <a href="https://arxiv.org/abs/2311.07509">Research paper, 2023</a></div>
+
+<h3>Where you could use it</h3>
+<div class="grid g4">
+  <div class="tile mint"><b>Retail</b><span>"Which stores sold less than last week?"</span></div>
+  <div class="tile sand"><b>Banking</b><span>"How many loans are more than 30 days late?"</span></div>
+  <div class="tile leaf"><b>Manufacturing</b><span>"Which machine stopped most in October?"</span></div>
+  <div class="tile white"><b>HR</b><span>"How many open jobs per department?"</span></div>
+</div>
+<p class="note">The company numbers were published by the companies, their software vendors or the linked write-up. They are not independent tests. The four ideas at the end are examples from us, not customer stories. Links were checked on 16 December 2026.</p>
+</section>
+
+<section id="gloss">
+<h2>Glossary</h2>
+<dl>
+<dt>Text-to-SQL</dt><dd>An AI turns a question in normal language into a SQL query.</dd>
+<dt>Schema</dt><dd>The structure of the tables: names, columns and types. Not the meaning.</dd>
+<dt>Semantic layer</dt><dd>One place that defines what business words mean and how to calculate them.</dd>
+<dt>Metric</dt><dd>A number with a name, a definition and an owner.</dd>
+<dt>Dimension</dt><dd>A way to split a metric: month, region, category.</dd>
+<dt>Golden questions</dt><dd>Questions with known right answers, used as a test.</dd>
+<dt>Churn</dt><dd>How many customers stop buying. Every company must decide what "stop" means.</dd>
+<dt>Read-only connection</dt><dd>A connection that can look at data and cannot change it.</dd>
+</dl>
+<footer>AltEdge · AI for Data Engineers · Webinar 4 of 5. All data in the labs is made up for practice. Tools change quickly, so check the official references if a command on this page behaves differently on your machine. Product names belong to their owners.</footer>
+</section>
+</main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// Copy buttons
+$$('.code').forEach(c=>{ if(c.hasAttribute('aria-live')||c.querySelector('.ok')) return;
+  const b=document.createElement('button'); b.className='copy'; b.textContent='Copy'; c.appendChild(b);
+  b.addEventListener('click',()=>{ const t=c.cloneNode(true); t.querySelector('.copy').remove(); const txt=t.textContent;
+    const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C';};
+    try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()} });
+});
+
+// Step-by-step diagrams
+function stepper(root,steps,first){ let i=-1; const cap=$('.cap',root);
+  const draw=()=>{ $$('.node',root).forEach(n=>n.classList.toggle('hot',i>=0&&steps[i].on.includes(n.dataset.n)));
+    cap.innerHTML=i<0?first:steps[i].t; $('[data-a=next]',root).textContent=i>=steps.length-1?'Done ✓':'Next step ▶'; };
+  $('[data-a=next]',root).onclick=()=>{ if(i<steps.length-1){i++;draw()} };
+  $('[data-a=reset]',root).onclick=()=>{i=-1;draw()}; draw(); }
+
+// Decide, then see the answer
+function decide(root,items,labels){ const box=$('.items',root),sc=$('.score',root); const st=items.map(()=>null);
+  items.forEach((q,i)=>{ const d=document.createElement('div'); d.className='item';
+    d.innerHTML='<div class="txt">'+q.t+'</div><div class="btns">'+labels.map((l,j)=>`<button data-j="${j}">${l}</button>`).join('')+'</div><small></small>';
+    box.appendChild(d);
+    $$('button',d).forEach(b=>b.onclick=()=>{ if(st[i]!==null) return; st[i]=(+b.dataset.j===q.a); b.setAttribute('aria-pressed','true');
+      d.classList.add(st[i]?'yes':'no'); $('small',d).innerHTML=(st[i]?'<b>Yes.</b> ':'<b>The answer is: '+labels[q.a]+'.</b> ')+q.w;
+      const n=st.filter(x=>x!==null).length; sc.textContent='You agree on '+st.filter(x=>x).length+' of '+n; }); }); }
+
+// Replays of the test run
+function replay(root,R){ const out=$('.code',root); $$('button',root).forEach(b=>b.onclick=()=>{ $$('button',root).forEach(x=>x.setAttribute('aria-pressed',x===b)); out.innerHTML=R[b.dataset.t]; }); }
+
+// Operating system choice
+(function(){ let os='win'; const p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'').toLowerCase();
+  if(p.includes('mac')) os='mac'; else if(p.includes('linux')||p.includes('x11')) os='linux';
+  try{ const v=localStorage.getItem('w1-os'); if(['win','mac','linux'].includes(v)) os=v; }catch(e){}
+  const set=v=>{ document.body.classList.remove('win','mac','linux'); document.body.classList.add(v);
+    $$('.ospick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===v)); try{localStorage.setItem('w1-os',v)}catch(e){} };
+  $$('.ospick button').forEach(b=>b.onclick=()=>set(b.dataset.os)); set(os); })();
+
+// Quiz
+function quiz(Q){ const box=$('#qz'),sc=$('#quiz .score'); const st=Q.map(()=>null);
+  Q.forEach((q,i)=>{ const d=document.createElement('div'); d.className='q';
+    d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')+'<small></small>';
+    box.appendChild(d);
+    $$('button',d).forEach(b=>b.onclick=()=>{ if(st[i]!==null) return; const j=+b.dataset.j; st[i]=j===q[2];
+      b.classList.add(st[i]?'right':'wrong'); $$('button',d)[q[2]].classList.add('right'); $('small',d).textContent=(st[i]?'Correct. ':'Not quite. ')+q[3];
+      const done=st.filter(x=>x!==null).length; sc.textContent='Score: '+st.filter(x=>x).length+' of '+done+(done===Q.length?'. Well done for finishing!':''); }); }); }
+
+// Highlight current section in the menu
+(function(){ const links=$$('nav a'); const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.remove('on')); const a=map.get(e.target.id); if(a)a.classList.add('on'); } }),{rootMargin:'-20% 0px -70% 0px'});
+  map.forEach((a,id)=>{const el=document.getElementById(id); if(el)io.observe(el)}); })();
+
+// Revenue, rule by rule
+(function(){ const root=$('#rev'),S=[{"v": 685986, "t": "<b>The obvious query.</b> It adds 100 dollars and 100 rupees and calls it 200."}, {"v": 780993, "t": "<b>Rule 1: one currency.</b> Every amount is converted to rupees with the rate of its month. The number goes up."}, {"v": 615897, "t": "<b>Rule 2: only completed orders.</b> Cancelled and pending orders are not money."}, {"v": 587370, "t": "<b>Rule 3: each order once.</b> The app sometimes sends the same order twice."}, {"v": 566686, "t": "<b>Rule 4: no test accounts.</b> Our own team places test orders. This is the number that Finance reports."}]; let i=0;
+  const draw=()=>{ const s=S[i]; $('.bignum',root).textContent=s.v.toLocaleString('en-US')+(i?' INR':''); const b=$('.bar i',root); b.style.width=100*s.v/S.reduce((m,x)=>Math.max(m,x.v),0)+'%'; b.className=i===S.length-1?'good':'';
+    $('.cap',root).innerHTML=s.t; $('[data-a=next]',root).textContent=i===S.length-1?'Done ✓':'Next rule ▶'; };
+  $('[data-a=next]',root).onclick=()=>{ if(i<S.length-1){i++;draw()} }; $('[data-a=reset]',root).onclick=()=>{i=0;draw()}; draw(); })();
+
+// Two scores
+(function(){ const root=$('#score'); const A={a:{n:1,c:'The SQL was clean, and the rules were missing. Revenue for October came out as 699,949 INR. It is too high by 133,263.'},b:{n:10,c:'The AI wrote no SQL at all. It chose a metric, a split and a month. Revenue for October: 566,686 INR.'}};
+  $$('button',root).forEach(b=>b.onclick=()=>{ const a=A[b.dataset.k]; $$('button',root).forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('.bignum',root).textContent=a.n+' of 10'; const i=$('.bar i',root); i.style.width=a.n*10+'%'; i.className=a.n===10?'good':'low'; $('.cap',root).textContent=a.c; });
+  $$('button',root)[0].click(); })();
+
+stepper($('#flow'),[
+ {on:['q'],t:'<b>Question.</b> "What was our revenue in October for each region?"'},
+ {on:['a'],t:'<b>The AI chooses.</b> <code>metric: revenue, by: region, month: 2026-10</code>. That is all it says. A person can check it in two seconds.'},
+ {on:['s'],t:'<b>The semantic layer writes the SQL.</b> It adds the rules that Finance decided: only completed orders, each order once, in rupees, no test accounts. Every time.'},
+ {on:['d'],t:'<b>The database answers.</b> The connection is read-only.'},
+ {on:['r'],t:'<b>The answer carries its meaning.</b> "Revenue: money from completed orders, before refunds." If the word is not defined, the answer is <code>NO ANSWER</code>.'}],
+ '<b>Ready.</b> Press Next step.');
+
+replay($('#replay'),{
+ p1:'<span class="c">Assistant, with only the table structure (shortened):</span>\n\nSELECT SUM(o.amount * CASE WHEN o.currency = \'INR\' THEN 1\n           ELSE f.rate_to_inr END)\nFROM orders o LEFT JOIN fx_rates f ON ...\nWHERE substr(o.order_date,1,7) = \'2026-10\'\n  AND LOWER(TRIM(o.status)) NOT IN (\'cancelled\',\'canceled\')\n\n<span class="bad">Result: 699,949     Right: 566,686</span>\n\n<span class="c">And its own warning:</span>\nAny other status counts, including pending. This is the\nlikeliest source of wrong numbers, because I couldn\'t see\nwhich status values exist. Test accounts are included.',
+ p3:'<span class="c">Assistant, using only metric.py:</span>\n\n<span class="ok">East had the best net revenue in October: 238,060 INR,\nup 58% from September.</span>\n\n          September   October   Change\nEast        150,663   238,060    +58.0%\nWest         79,152   111,373    +40.7%\nSouth       109,969    93,833    -14.7%\nNorth        77,153    66,654    -13.6%\n\nWorth watching: North sold more than in September, but its\nrefunds jumped from 3,098 to 24,288.\n\nMetric: net_revenue, "Revenue minus refunds of the same\nmonth". It is not profit, because no costs are subtracted.',
+ p4:'<span class="c">Assistant, when asked for churn in five minutes:</span>\n\nI can\'t give you a churn number. Churn is not a defined\nmetric, and metric.py returns NO ANSWER for it.\n\nActive customers: 54 in September, 54 in October.\nDon\'t report this as 0% churn. Some may have left and been\nreplaced by others.\n\n<span class="ok">You can send this to the sales manager now: "We don\'t have\nan agreed churn metric yet. I\'m asking Finance to define it\nso we can report it properly."</span>',
+ p5:'<span class="c">Assistant, after Finance defined repeat customers:</span>\n\nAdded to semantic.json:\n  repeat_customers: "Shop customers with two or more\n  completed orders in the month"\n\nOctober 2026: 44 repeat customers, out of 54 active.\n\nProof, with a separate query on the raw tables: 44.\nWith test accounts and double orders it would be 47,\nwhich is wrong.\n\n<span class="ok">metric.py and check.py are unchanged.\nThe six old metrics give the same results as before.</span>'});
+
+quiz([
+ ['The SQL runs without an error. What does that prove?',['The answer is right','Only that the database understood the query','The data is clean'],1,'Our first query ran perfectly and was more than 100,000 too high.'],
+ ['Why did the AI get only 1 of 10 in Lab 1?',['It cannot write SQL','The database was too small','Nobody told it the house rules, such as test accounts and double orders'],2,'The rules were in the heads of the Finance team, not in the tables.'],
+ ['What does a semantic layer do?',['Defines each business word once, and calculates it the same way every time','Makes the database faster','Translates English into Hindi'],0,'One definition, used by every person, report and AI.'],
+ ['In Lab 2, who writes the SQL?',['The AI','The manager','The semantic layer program, from the definition'],2,'The AI only chooses the metric, the split and the filter.'],
+ ['Somebody asks for churn, and churn is not defined. What is the best answer?',['Zero, because the number of customers did not change','"I cannot give this number yet. Finance must define it."','A good guess with a warning'],1,'No definition, no number.'],
+ ['Why is the connection read-only?',['So a wrong or a bad query can never change the data','Because SQLite cannot write','To save money'],0,'A permission is stronger than a polite request in a prompt.']]);
+</script>
+</body>
+</html>
